@@ -1,6 +1,9 @@
 # Advanced Hash Cracking Techniques: the examples
 
-<a href="https://books2read.com/u/9xpwMJ"><img src="cover.jpg" alt="Cover of Advanced Hash Cracking Techniques, by Waffle" width="320" align="right"></a>
+<p align="right">
+<a href="https://books2read.com/u/9xpwMJ"><img src="cover.jpg" alt="Cover of Advanced Hash Cracking Techniques, by Waffle" width="240"></a>
+<a href="https://books2read.com/b/N1rv5x"><img src="cover-pl.jpg" alt="Okładka: Zaawansowane techniki łamania skrótów, Waffle" width="240"></a>
+</p>
 
 > **Available for pre-order: [*Advanced Hash Cracking Techniques*](https://books2read.com/u/9xpwMJ)** -- worked examples of identifying and recovering real-world hashes with mdxfind, hashpipe and procrule.
 >

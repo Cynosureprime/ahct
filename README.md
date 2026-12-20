@@ -13,6 +13,10 @@ Every figure in the book that shows a command and its output can be rerun from t
 repository.  Each example uses invented data, and a script runs it against the real tools and
 compares the output with the page, so the output you see in the book is the output you will get.
 
+A sample of the book is here too: [Advanced-Hash-Cracking-Techniques-excerpt.pdf](Advanced-Hash-Cracking-Techniques-excerpt.pdf),
+with chapters 1 and 11 to 25 in full and the first two pages of chapters 2 to 10 and 24.  Its pages
+keep their numbers in the full book.
+
 ## Layout
 
 Each chapter has a directory, `NN-name`, holding:
@@ -59,7 +63,9 @@ which no data is supplied: readers who have those lists can run the commands on 
 
 ## Licence
 
-The example programs and scripts are under the MIT licence (`LICENSE`).  The book's text is
-not part of this repository.
+The example programs and scripts are under the MIT licence (`LICENSE`).  The excerpt PDF is
+under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/): it may be shared,
+unchanged and for non-commercial purposes, with credit to Cynosure Prime.  The full book's text
+is not part of this repository.
 
 Written by Waffle.  See [CREDITS.md](CREDITS.md).

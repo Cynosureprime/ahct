@@ -1,0 +1,26 @@
+# figures of chapter 25, written by mkfigs from the book; do not edit
+@@ ahct.8cp:727 $ hx -p 'a€' 'hex(convert(pass, "utf8", "cp1252@windows"))'
+$ hx -p 'a€' 'hex(convert(pass, "utf8", "cp1252@windows"))'
+hx:1: convert(): 'cp1252@windows': the windows editions differ on cp1252; name one, as
+cp1252@windows/<edition>: 95 (4.0), 98 (4.10), xp (5.1), 7 (6.1 to 6.3; also 8, 8.1),
+10 (10.0; also 11, 11iot)
+@@ ahct.8cp:825 $ hx -p 'a€' 'hex(convert(pass, "utf8", "cp1252@windows/95"))'
+$ hx -p 'a€' 'hex(convert(pass, "utf8", "cp1252@windows/95"))'
+hx:1: convert(): 'cp1252@windows/95' has no strict encode (that Windows rejects
+WC_NO_BEST_FIT_CHARS); give "bestfit"
+@@ ahct.8cp:838 $ hx -p 'a€' 'for cs in charsets("cp1252@windows") { emit(hex(convert(pass, "utf8", cs, "bestfit")), cs) }'
+$ hx -p 'a€' 'for cs in charsets("cp1252@windows") { emit(hex(convert(pass, "utf8", cs, "bestfit")), cs) }'
+cp1252@windows/95       613f
+cp1252@windows/98       6180
+$ hx -p abc 'for cs in charsets("cp1252@windows") { emit(hex(convert(pass, "utf8", cs, "bestfit")), cs) }'
+cp1252@windows/95       616263
+@@ ahct.8cp:853 $ hx -b 'convert(pass, "utf8", "cp1252@windows/7", "bestfit")'
+$ hx -b 'convert(pass, "utf8", "cp1252@windows/7", "bestfit")'
+...
+    1  CONVERT    convert utf8->cp1252#3f7a2e2d0c154fec [bestfit] premap=none = utf8 -> cp1252@windows/xp|7
+...
+@@ ahct.8cp:882 $ hx -p 'さくらⅡ' 'for cs in charsets("cp932@*") { emit(md5(convert(pass, "utf8", cs)), cs) }'
+$ hx -p 'さくらⅡ' 'for cs in charsets("cp932@*") { emit(md5(convert(pass, "utf8", cs)), cs) }'
+cp932@windows/xp             8c453edc99505f81388041a8569ff442
+cp932@libiconv/1.7           9fc7e484cdc74e414ade88cb32d4515c
+cp932@musl/1.2.5             8679afff80caa901199dc433c2314a92

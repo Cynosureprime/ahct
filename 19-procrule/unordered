@@ -1,0 +1,3 @@
+# figures whose output lines come in any order (threads); compared as sets
+Rules from a program, through procrule, into mdxfind | mdxfind threads report hits in any order
+Measuring rules against solved passwords | procrule threads write matches in any order

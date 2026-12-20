@@ -1,0 +1,7 @@
+# figures that run in a subdirectory of work/, which make-data.sh prepares
+hashmob naming with -t and -s | hashmob
+hashmob naming from mdxfind results | hashmob2
+Recovery from a mis-filed hash using hashpipe and mdsplit | refile
+Recovery from a mis-filed hash using the original result file | refile2
+Removing incorrect solutions using mdsplit | invalid
+Filing untyped results with -t | untyped

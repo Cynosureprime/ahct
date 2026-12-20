@@ -1,0 +1,105 @@
+# figures of chapter 18, written by mkfigs from the book; do not edit
+@@ ahct.7:2416 Removing duplicates from two lists
+$ wc -l siteA.dic siteB.dic
+	 600 siteA.dic
+	 601 siteB.dic
+$ cat siteA.dic siteB.dic | rling stdin merged.dic
+...
+Processing input list... 1000 unique (201 duplicate lines) in 0.0011 seconds
+...
+Wrote 1,000 lines in 0.0008 seconds
+@@ ahct.7:2439 Bytes that are not UTF-8
+$ printf 'caf\xe9\ncaf\xe8\nsal\xe1\x88\npassword\n' >enc.txt
+$ rling enc.txt stdout 2>/dev/null | wc -l
+	       4
+$ LC_ALL=en_US.UTF-8 sort -u enc.txt | wc -l    # GNU/Linux
+	       3
+$ LC_ALL=en_US.UTF-8 sort -u enc.txt | wc -l    # macOS
+sort: mbrtowc error: Illegal byte sequence
+	       0
+@@ ahct.7:2463 Removing the words already tried
+$ rling merged.dic fresh.dic tried.dic
+...
+Reading "tried.dic"... 300 removed
+
+300 total lines removed in 0.0002 seconds
+Writing to "fresh.dic"
+
+Wrote 700 lines in 0.0008 seconds
+@@ ahct.7:2483 Removing lines in place
+$ rling siteA.dic siteA.dic tried.dic
+@@ ahct.7:2496 Adding new passwords to a running list
+$ getpass list.txt | rling stdin stdout found.dic >>found.dic
+@@ ahct.7:2509 The running list, run twice
+$ cat new.pass
+sugar42
+lasvegas
+method19
+password
+lasvegas
+$ wc -l found.dic
+	   5 found.dic
+$ rling stdin stdout found.dic <new.pass 2>/dev/null >>found.dic
+$ wc -l found.dic
+	   7 found.dic
+$ rling stdin stdout found.dic <new.pass 2>/dev/null >>found.dic
+$ wc -l found.dic
+	   7 found.dic
+@@ ahct.7:2537 Finding solved passwords in a new list
+$ rling -c merged.dic stdout found.dic 2>/dev/null
+password
+monika
+turtle1
+@@ ahct.7:2559 Comparing two result files as sets
+$ wc -l old.res new.res
+	     334 old.res
+	     327 new.res
+$ diff old.res new.res | grep -c '^[<>]'
+659
+$ rling new.res stdout old.res 2>/dev/null | wc -l
+	      10
+$ rling old.res stdout new.res 2>/dev/null | wc -l
+	      17
+@@ ahct.7:2594 Removing solved hashes with -l
+$ head -1 found.txt
+5f4dcc3b5aa765d61d8327deb882cf99:password
+$ rling -l 32 hashes.txt left.txt found.txt 2>&1 | grep removed
+Reading "found.txt"... 334 removed
+334 total lines removed in 0.0005 seconds
+$ wc -l hashes.txt left.txt
+	     374 hashes.txt
+	      40 left.txt
+@@ ahct.7:2614 Shortest words first
+$ rling -L words.dic stdout 2>/dev/null | head -3
+lobo
+dope
+asia
+@@ ahct.7:2630 The output file replaces a symbolic link
+$ ls -l current.dic
+lrwxr-xr-x  ...  current.dic -> lists/master.dic
+$ rling current.dic current.dic tried.dic 2>/dev/null
+$ ls -l current.dic
+-rw-r--r--  ...  current.dic
+$ wc -l current.dic lists/master.dic
+	     700 current.dic
+	    1000 lists/master.dic
+@@ ahct.7:2657 Frequency and length analysis
+$ rling -q cws solved.pass stdout 2>/dev/null | head -5
+Count	Line	Percent	Cumul
+4	monika	0.26%	0.26%
+4	password	0.26%	0.53%
+4	turtle1	0.26%	0.79%
+2	111111	0.13%	0.93%
+$ rling -q lh words.dic stdout 2>/dev/null | tail -8
+Count     Length    Percent Cumulative
+371            6     37.10%     37.10%
+212            8     21.20%     58.30%
+201            7     20.10%     78.40%
+105            5     10.50%     88.90%
+97             4      9.70%     98.60%
+7              9      0.70%     99.30%
+7             10      0.70%    100.00%
+@@ ahct.7:2702 Removing a large list, one part at a time
+$ split -l 500000000 new.dic part.
+$ : >fresh.dic
+$ for p in part.*; do rling $p stdout old.dic fresh.dic >>fresh.dic; done

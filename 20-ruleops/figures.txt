@@ -1,0 +1,15 @@
+# figures of chapter 20, written by mkfigs from the book; do not edit
+@@ ahct.7:3245 The RULEOPS pipeline, from its documentation
+$ python programs/cli/run_rulest.py BASE.txt TARGET.txt --output candidates.rule
+$ python programs/cli/run_ranker.py rank -w wordlist.txt -r candidates.rule -c cracked.txt -o ranking.csv
+$ python programs/cli/run_ranker.py postprocess -r ranking.csv -w wordlist.txt -k cracked.txt \
+    -o celf_selected.rule --candidates 20000 --budget 5000
+$ python programs/minimizer.py celf_selected.rule --output final.rule --workers 4
+@@ ahct.7:3306 Removing rules that behave the same
+$ printf 'c\nT0\n:\nu\nl\n$1\n$1 :\nZ1 D1\nsa@\nsa@ sa@\n' > in.rule
+$ python3 programs/minimizer.py in.rule --output out.rule
+...
+[MIN]  Rules in    :           10
+[MIN]  Rules kept  :            8
+[MIN]  Removed     :            2  (20.0%)
+...

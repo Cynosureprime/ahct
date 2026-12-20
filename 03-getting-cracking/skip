@@ -1,0 +1,20 @@
+# figures not run by test.sh, with the reason
+Using mdindex to help identify algorithms | uses a private index or hash collection, not data of this book
+$ find ~/src/hashes -name "*.MD5SALT" -print | xargs cat | | uses a private index or hash collection, not data of this book
+$ reuse-load gamma gamma.orig gamma.MD5x01 gamma.SHA1MD5x01 | needs the PostgreSQL server of the re-use database
+$ psql -At -v kind=corporate -f candidates.sql >corporate.txt | needs the PostgreSQL server of the re-use database
+A long overflow chain exposing structure in the high-order bytes | a public breach: no data supplied, readers run it on their own copy
+$ mdxfind -F eharmony.txt ../10kpass.txt | mdsplit *.txt | a public breach: no data supplied, readers run it on their own copy
+$ mdxfind -r ../rules/best64.rule -F eharmony.txt ../10kpass.txt | mdsplit *.txt | a public breach: no data supplied, readers run it on their own copy
+$ mdxfind -r u.rule -F eharmony.txt ../isp* | a public breach: no data supplied, readers run it on their own copy
+$ mdxfind -M 2611 -F hon.txt ../10kpass.txt | mdsplit hon.txt | a public breach: no data supplied, readers run it on their own copy
+$ awk 'length <36 {print;}' hon.txt | mdxfind -e 0 -m 2611 -f hon.txt solved.words >t2.res | a public breach: no data supplied, readers run it on their own copy
+Using a pipeline to solve for md5(md5(pass).salt) hashes | a public breach: no data supplied, readers run it on their own copy
+$ cat parse.pl | a public breach: no data supplied, readers run it on their own copy
+$ rling list1.txt list1.txt | a public breach: no data supplied, readers run it on their own copy
+$ cat solve.pl | a public breach: no data supplied, readers run it on their own copy
+$ cat corr.pl | a public breach: no data supplied, readers run it on their own copy
+$ grep 7093d5899fa80c28414219988cc8c89a7b476122 corr.txt | awk -F: '{print $3 ":" $1;}' >work1.txt | a public breach: no data supplied, readers run it on their own copy
+$ head -1 work1.txt | mdxfind -M 120 -F stdin -r HashMob.1k.rule big-wordlist >work1.res | a public breach: no data supplied, readers run it on their own copy
+$ grep 7093d5899fa80c28414219988cc8c89a7b476122 corr.txt | rling corr.txt corr.txt stdin | a public breach: no data supplied, readers run it on their own copy
+$ reuse-load -k consumer alpha alpha.orig alpha.MD5x01 | needs the PostgreSQL server of the re-use database

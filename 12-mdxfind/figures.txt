@@ -1,0 +1,118 @@
+# figures of chapter 12, written by mkfigs from the book; do not edit
+@@ ahct.7:538 Simple execution of mdxfind
+$ mdxfind -f list1.txt password
+
+SSSE3 hex conversion enabled
+Reading hash list from list1.txt...
+Working on hash types: MD5
+list1.txt: 1000 hashes, 0 salts, 0 users loaded
+[T+  0.030s] Took 0.00 seconds to read hashes
+[T+  0.030s] Compact hash table: growing from 0 to 2048 slots
+[T+  0.030s] Compact table: 1000 entries, 2048 slots (48.8% load), 0 overflow, 0.00s build
+[T+  0.031s] Searching through 1,000 unique hex hashes from list1.txt
+[T+  0.031s] Maximum hash chain depth is 1
+[T+  0.031s] Minimum hash length is 32 characters
+[T+  0.031s] Using 16 cores
+Wordlist ETA: automatic (MDXFIND_CACHE set)
+MD5x01 5f4dcc3b5aa765d61d8327deb882cf99:password
+
+Done - 2 threads caught
+1 lines processed in 1 seconds
+1.00 lines per second
+1.00 seconds hashing, 1 total hash calculations
+1.00 hashes per second (approx)
+1 total files
+1 MD5x01 hashes found
+1 Total hashes found
+@@ ahct.7:576 Simple execution using pipes with mdxfind
+$ cat list1.txt | mdxfind password 2>/dev/null
+MD5x01 5f4dcc3b5aa765d61d8327deb882cf99:password
+@@ ahct.7:592 Using mdxfind with many hash types
+$ mdxfind -f intro.txt -s intro.salt -m 0,10,20,2611,2811 intro.pass 2>/dev/null
+MD5x01 af88a0ae641589b908fa8b31f0fcf6e1:password01
+MD5SALT b2deb17c6698fc100ab888c70a1cf723:K&t:password01
+MD5-MD5SALTMD5PASSx01 255362045214eb91c67dcb114c9c68c1:UbMot:password
+MD5PASSSALTx01 af88a0ae641589b908fa8b31f0fcf6e1:01:password
+MD5SALTPASSx01 d27e8af821c6010f7a603f44edabdfb8:10:password
+@@ ahct.7:674 Loading and solving structured hashes
+$ mdxfind -M 400,500,3200,1600,7400,1800 -F list2.txt password
+...
+PHPBB3 $H$9ahctSaltkNKN2RQbM8CKidLzDwLEo/:password
+APR1 $apr1$ahctSalt$8hE0fbnkA0QUG/ufpKRpC/:password
+MD5CRYPT $1$ahctSalt$FcmmfZq7aXsRFpoHvfWxu/:password
+SHA256CRYPT $5$ahctSalt$3N2oAkhtRmt.Tjc4dR6GlWNNvQmCtT6D2c4S4PNdhB/:password
+SHA512CRYPT $6$ahctSalt$T7FEy1kxJoUKRD ... 2.E/fpzpC9pRTPcoQj7isRw0:password
+BCRYPT $2y$10$SBdAwt1q6cRwwEPYahUWbuKQl7EXtdsQRJfiw/Pwoe3qOlCDlrxNC:password
+
+Done - 7 threads caught
+1 lines processed in 1 seconds
+1.00 lines per second
+1.00 seconds hashing, 14,054 total hash calculations
+14.03K hashes per second (approx)
+1 total files
+1 BCRYPTx01 hashes found
+1 PHPBB3x01 hashes found
+1 APR1x01 hashes found
+1 MD5CRYPTx01 hashes found
+1 SHA256CRYPTx01 hashes found
+1 SHA512CRYPTx01 hashes found
+6 Total hashes found
+@@ ahct.7:704 Using native mdxfind selection methods
+$ mdxfind -M e450,e455,e511,e461,e512,e513 -F list2.txt password
+...
+PHPBB3 $H$9ahctSaltkNKN2RQbM8CKidLzDwLEo/:password
+APR1 $apr1$ahctSalt$8hE0fbnkA0QUG/ufpKRpC/:password
+MD5CRYPT $1$ahctSalt$FcmmfZq7aXsRFpoHvfWxu/:password
+SHA256CRYPT $5$ahctSalt$3N2oAkhtRmt.Tjc4dR6GlWNNvQmCtT6D2c4S4PNdhB/:password
+SHA512CRYPT $6$ahctSalt$T7FEy1kxJoUKRD ... 2.E/fpzpC9pRTPcoQj7isRw0:password
+BCRYPT $2y$10$SBdAwt1q6cRwwEPYahUWbuKQl7EXtdsQRJfiw/Pwoe3qOlCDlrxNC:password
+...
+@@ ahct.7:731 Loading different hash lists
+$ mdxfind -M e455 -F list2.txt -M e537 -F list2a.txt  password
+@@ ahct.7:992 Solving depth-3 hashes with -i 3
+$ mdxfind -m e1,e2,e31 -i 3 -s intro.salt -f list4.txt password
+MD5x03 5a22e6c339c96c9c0513a46e44c39683:password
+MD5UCx03 cfe84923ede1864f2e2799b8ff3f80a0:password
+MD5SALTx03 c84c617edaa61283e2703401b11b15ff:K&t:password
+@@ ahct.7:1033 Solving e702 with -i 3 -q 3
+$ mdxfind -m e702 -i 3 -q 3 -f list5.txt password
+MD5SHA1xx03 abe4c676f49948702bad3dfe23132f8b:3:password
+@@ ahct.7:1079 Solving e769 with -q 6
+$ mdxfind -m e769 -q 6 -f list6.txt password
+SHA1revBASE64xx01 dc782631ccf0ea298b2811daaf343cf6bdca37ea:6:password
+@@ ahct.7:1097 Hash generation using the -z option
+$ mdxfind -f /dev/null -z password 2>/dev/null
+MD5x01 5f4dcc3b5aa765d61d8327deb882cf99:password
+@@ ahct.7:1111 Hash generation of salted values
+$ mdxfind -f /dev/null -m e31 -z password
+...
+903,852 MD5SALTx01 hashes found
+903,852 Total hashes found
+@@ ahct.7:1189 Checking userdef.txt with -Y
+$ mdxfind -Y
+...
+userdef: loaded USER_Cust1 (-m u47, op 1088, 40-char digest): sha1(md5(pass) . "register")
+userdef: USER_Cust1 (-m u47): stored form digest(40)
+userdef: USER_Cust1 (-m u47): suggested stable shared id = b5ee2a2a7edf6e05.
+userdef: loaded USER_BWTDT (-m u4713, op 1089, 32-char digest, uses salt): md5(sha1(md5(salt . sha1(pass))))
+userdef: USER_BWTDT (-m u4713): stored form digest(32) . ":" . salt
+userdef: USER_BWTDT (-m u4713): suggested stable shared id = 0664da58a48901b1.
+userdef: loaded USER_MD5T8 (-m u8888, op 1090, 8-char digest): trunc(md5(pass), 8)
+userdef: USER_MD5T8 (-m u8888): stored form digest(8)
+userdef: USER_MD5T8 (-m u8888): suggested stable shared id = c7362f5d5c90527a.
+userdef: 3 user-defined hash type(s) loaded from .../userdef.txt
+@@ ahct.7:1229 Solving a user-defined type
+$ cat cust.txt
+7659aef572e2ac108c134f0ecd879a22971e93a1
+4f08f3a926a6f24c003919f3011be5dd3936c264
+$ mdxfind -m e8,u47 -f cust.txt words.dic 2>/dev/null
+USER_Cust1 7659aef572e2ac108c134f0ecd879a22971e93a1:monika
+USER_Cust1 4f08f3a926a6f24c003919f3011be5dd3936c264:lasvegas
+@@ ahct.7:1243 Solving a salted user-defined type
+$ cat bw.txt
+896f43eb755d06542bc81a9236d02af9:4f1c09ab
+$ mdxfind -m u4713 -F bw.txt words.dic 2>/dev/null
+USER_BWTDT 896f43eb755d06542bc81a9236d02af9:4f1c09ab:turtle1
+@@ ahct.7:1259 hashpipe identifying a user-defined type
+$ echo '7659aef572e2ac108c134f0ecd879a22971e93a1:monika' | hashpipe
+USER_Cust1 7659aef572e2ac108c134f0ecd879a22971e93a1:monika

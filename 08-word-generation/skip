@@ -1,0 +1,6 @@
+# figures not run by test.sh, with the reason
+$ for L in out/c.*L; do R=${L%L}R | hashcat uses the GPU: run it on a GPU host
+$ hashcat -m 0 -a 4 target.hash /path/to/grammar | hashcat uses the GPU: run it on a GPU host
+$ pcfg -t train.txt -g g | hashcat uses the GPU: run it on a GPU host
+$ hashcat -m 0 -a 3 --hex-charset -1 9899 -2 8081...bebf -3 f0 -4 9f target.hash '?3?4?1?2?3?4?1?2?3?4?1?2' | hashcat uses the GPU: run it on a GPU host
+$ mdxfind -m e1 -f target.hash -n '?[\xE2]?[\x98\x99]?[\x80-\xBF]' words.dic | wc -l | bare emoji masks ("$E$E$E$E" is 268M candidates): a keyspace sweep, run it on a GPU host

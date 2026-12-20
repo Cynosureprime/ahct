@@ -1,0 +1,10 @@
+# figures of chapter 2, written by mkfigs from the book; do not edit
+@@ ahct.1:629 Frequency counts with rling -q cw
+$ rling -q cw list9.dic stdout 2>/dev/null
+Count	Line
+5	password
+3	123456
+2	dragon
+2	monkey
+1	letmein
+1	sunshine

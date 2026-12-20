@@ -1,0 +1,16 @@
+# NTLM of base64(rev(base64(pass)))
+# Test vector: df8fe7570222328782fe27a0e1d4a045 : password
+[NTLMB64REVB64]
+id = 101
+hx = md4(utf16le(base64(rev(base64(pass)))))
+
+# md5 of the uppercase md5 hex, then CR LF
+# Test vector: 2beb724d4ca30ff9e47f14c4a3e47e69 : bottle
+[MD5MD5UCCRLF]
+id = 102
+hx = md5(md5_uc(pass) . fromhex("0d0a"))
+
+# md5 of the uppercase md5 hex, then LF
+[MD5MD5UCLF]
+id = 103
+hx = md5(md5_uc(pass) . fromhex("0a"))

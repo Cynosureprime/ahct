@@ -1,0 +1,95 @@
+# figures of chapter 13, written by mkfigs from the book; do not edit
+@@ ahct.7:1310 Two lists of unsolved hashes
+$ cat list7.txt list8.txt
+5f4dcc3b5aa765d61d8327deb882cf99
+d11133730574366d9baa6b1de2189891
+a1e1c88c94d88c30d5d019c42ea5f187
+c07f195e1298783ca3f44de411afa826
+0471105eeb25920b56afe309f19ef54cbdbcd2ac
+3576b3f0dc36db07a4285ac0e32dc2e111bbcf80
+@@ ahct.7:1326 Splitting the results of a run
+$ cat list[78].txt | mdxfind -m e1,e8 -i 2 words.dic 2>/dev/null | mdsplit list[78].txt
+4 result lines processed, 3 types found
+MD5x01 MD5x02 SHA1x01
+list7.txt had 2 hits
+list8.txt had 2 hits
+
+Total 4 hashes found
+@@ ahct.7:1341 The solution files
+$ head list7.MD5x01 list7.MD5x02 list8.MD5x01 list8.SHA1x01
+==> list7.MD5x01 <==
+5f4dcc3b5aa765d61d8327deb882cf99:password
+
+==> list7.MD5x02 <==
+d11133730574366d9baa6b1de2189891:monika
+
+==> list8.MD5x01 <==
+c07f195e1298783ca3f44de411afa826:lasvegas
+
+==> list8.SHA1x01 <==
+0471105eeb25920b56afe309f19ef54cbdbcd2ac:turtle1
+@@ ahct.7:1362 A second run on the remaining hashes
+$ cat list[78].txt | mdxfind -m e1,e8 -n '?d?d' words.dic 2>/dev/null | mdsplit list[78].txt
+2 result lines processed, 2 types found
+MD5x01 SHA1x01
+list7.txt had 1 hits
+list8.txt had 1 hits
+
+Total 2 hashes found
+$ cat list7.MD5x01
+5f4dcc3b5aa765d61d8327deb882cf99:password
+a1e1c88c94d88c30d5d019c42ea5f187:sugar42
+@@ ahct.7:1389 Filing untyped results with -t
+$ cat found.txt
+a1e1c88c94d88c30d5d019c42ea5f187:sugar42
+$ mdsplit -f found.txt -t MD5x01 list7.txt 2>/dev/null
+1 result lines processed, 1 type found
+MD5x01
+list7.txt had 1 hits
+
+Total 1 hashes found
+@@ ahct.7:1433 hashmob naming with -t and -s
+$ cat foo.res
+d11133730574366d9baa6b1de2189891:monika
+$ mdsplit -f foo.res -t 2600 -s .found list.555.txt 2>/dev/null
+1 result lines processed, 1 type found
+2600
+list.555.txt had 1 hits
+
+Total 1 hashes found
+$ ls
+foo.res  list.555.2600.found  list.555.txt
+$ cat list.555.2600.found
+d11133730574366d9baa6b1de2189891:monika
+$ cat list.555.txt
+a1e1c88c94d88c30d5d019c42ea5f187
+@@ ahct.7:1456 hashmob naming from mdxfind results
+$ cat mdx.res
+MD5x02 d11133730574366d9baa6b1de2189891:monika
+$ cut -d' ' -f2- mdx.res | mdsplit -t 2600 -s .found list.555.txt
+@@ ahct.7:1482 Recovery from a mis-filed hash using hashpipe and mdsplit
+$ hashpipe list7.MD5x03 2>/tmp/bad | mdsplit list7.MD5x03
+Compact table: 1 hex entries in 4 slots
+1 result lines processed, 1 type found
+MD5x02
+list7.MD5x03 had 1 hits
+
+Total 1 hashes found
+@@ ahct.7:1497 Recovery from a mis-filed hash using the original result file
+$ mdsplit -f temp.3500.out -t MD5x02 list7.MD5x03
+Default type set to MD5x02
+Compact table: 1 hex entries in 4 slots
+1 result lines processed, 1 type found
+MD5x02
+list7.MD5x03 had 1 hits
+
+Total 1 hashes found
+@@ ahct.7:1517 Removing incorrect solutions using mdsplit
+$ mdsplit -f bad.solves -t txt list7.M*
+Default type set to txt
+Compact table: 1 hex entries in 4 slots
+1 result lines processed, 1 type found
+txt
+list7.MD5x01 had 1 hits
+
+Total 1 hashes found

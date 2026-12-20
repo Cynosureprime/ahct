@@ -1,0 +1,2 @@
+# figures not run by test.sh, with the reason
+$ cat recipe.txt | hashcat uses the GPU: run it on a GPU host

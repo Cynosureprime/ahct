@@ -1,0 +1,14 @@
+[Cust1]
+id = 47
+hx = sha1(md5(pass) . "register")
+form = digest(40)
+
+[BWTDT]
+id = 4713
+hx = md5(sha1(md5(salt . sha1(pass))))
+form = digest(32) . ":" . salt
+
+[MD5T8]
+id = 8888
+hx = trunc(md5(pass), 8)
+form = digest(8)

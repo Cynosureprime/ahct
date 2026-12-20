@@ -1,0 +1,5 @@
+# figures whose output lines come in any order (threads); compared as sets
+Looking up a hash list | mdindex threads report hits in any order
+Verifying mdindex results with hashpipe | mdindex threads report hits in any order
+Adding a wordlist to an index | mdindex threads report hits in any order
+Looking up partial hashes | mdindex threads report hits in any order

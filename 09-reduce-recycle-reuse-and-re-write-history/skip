@@ -1,0 +1,2 @@
+# figures not run by test.sh, with the reason
+$ hx 'convert(pass, "utf8", "cp1251")' < ru.txt > ru.1251 | a numeric keyspace sweep (?d?{4,8}): run it on a GPU host, never on this machine's CPU

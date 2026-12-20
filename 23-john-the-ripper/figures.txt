@@ -1,0 +1,161 @@
+# figures of chapter 23, written by mkfigs from the book; do not edit
+@@ ahct.7:3949 $ head -3 accounts.txt
+$ head -3 accounts.txt
+monika:382ef06bea005bd78d0ae133cab06628
+lexus:007e5ebd9c87cc8b88ca33e9d9d840ef
+gatsby:692aaf0778879f912a85db3e64f449c4
+$ john accounts.txt
+Warning: detected hash type "LM", but the string is also recognized as "dynamic=md5($p)"
+Use the "--format=dynamic=md5($p)" option to force loading these as that type instead
+Warning: detected hash type "LM", but the string is also recognized as "HAVAL-128-4"
+Use the "--format=HAVAL-128-4" option to force loading these as that type instead
+...
+Loaded 28 password hashes with no different salts (LM [DES 256/256 AVX2])
+Note: Passwords longer than 7 split (property of the hash)
+Proceeding with single, rules:Single
+@@ ahct.7:3989 $ zip2john secret.zip >zip.hash
+$ zip2john secret.zip >zip.hash
+ver 1.0 efh 5455 efh 7875 secret.zip/note.txt PKZIP Encr: 2b chk, TS_chk, cmplen=38, decmplen=26, crc=714DD979 ts=6D35 cs=6d35 type=0
+Note: It is normal for some outputs to be very large
+$ cut -c1-60 zip.hash
+secret.zip/note.txt:$pkzip$1*2*2*0*26*1a*714dd979*0*42*0*26*6d
+$ john --wordlist=words.txt zip.hash
+Loaded 1 password hash (PKZIP [32/64])
+...
+buddies          (secret.zip/note.txt)
+@@ ahct.7:4021 $ john --format=Raw-MD5 --single accounts.txt
+$ john --format=Raw-MD5 --single accounts.txt
+...
+monika1          (monika)
+Lexus            (lexus)
+ybstag           (gatsby)
+danny2026        (danny)
+4g 0:00:00:00 DONE (2026-12-10 13:47) 200.0g/s 529400p/s 529400c/s 5751KC/s U10141903..U10051900
+@@ ahct.7:4044 $ john --format=Raw-MD5 --wordlist=words.txt accounts.txt
+$ john --format=Raw-MD5 --wordlist=words.txt accounts.txt
+...
+picasso          (u1008)
+$ john --format=Raw-MD5 --wordlist=words.txt --rules accounts.txt
+...
+bottle1          (u1007)
+Hazmat           (u1006)
+sooners7         (u1005)
+3g 0:00:00:00 DONE (2026-12-10 13:47) 25.00g/s 287891p/s 287891c/s 1743KC/s igsooners..Older38
+@@ ahct.7:4069 $ john --format=Raw-MD5 --incremental=Digits --max-length=6 accounts.txt
+$ john --format=Raw-MD5 --incremental=Digits --max-length=6 accounts.txt
+...
+5591             (u1010)
+802114           (u1009)
+2g 0:00:00:00 DONE (2026-12-10 13:47) 33.33g/s 18518Kp/s 18518Kc/s 79482KC/s 033..97
+@@ ahct.7:4088 $ john --format=Raw-MD5 --wordlist=words.txt --mask='?w!?d?d' accounts.txt
+$ john --format=Raw-MD5 --wordlist=words.txt --mask='?w!?d?d' accounts.txt
+...
+lithium!88       (u1011)
+1g 0:00:00:00 DONE (2026-12-10 13:47) 50.00g/s 60000p/s 60000c/s 212000C/s nautica!19..older!77
+@@ ahct.7:4107 $ john --format=Raw-MD5 --prince=words.txt accounts.txt
+$ john --format=Raw-MD5 --prince=words.txt accounts.txt
+...
+triallithium     (u1013)
+1g 0:00:00:00 DONE (2026-12-10 13:47) 33.33g/s 7900p/s 7900c/s 23700C/s sooners..bottleolderolder
+@@ ahct.7:4124 $ john --format=Raw-MD5 --loopback accounts.txt
+$ john --format=Raw-MD5 --loopback accounts.txt
+...
+Permutation rules: Loopback
+Danny2026        (u1014)
+1g 0:00:00:00 DONE (2026-12-10 13:47) 4.000g/s 26192p/s 26192c/s 28752C/s TRIAllIthiuM..triallithiu
+@@ ahct.7:4142 $ cat local.conf
+$ cat local.conf
+.include <john.conf>
+
+[List.External:Min12]
+void filter()
+{
+        int i;
+
+        i = 0;
+        while (word[i]) i++;
+        if (i < 12) word = 0;   /* shorter than the policy allows */
+}
+$ john --config=local.conf --wordlist=words.txt --rules --stdout | wc -l
+   34547
+$ john --config=local.conf --wordlist=words.txt --rules --external=Min12 --stdout | wc -l
+     320
+@@ ahct.7:4195 $ head -2 john.pot
+$ head -2 john.pot
+$dynamic_0$382ef06bea005bd78d0ae133cab06628:monika1
+$dynamic_0$007e5ebd9c87cc8b88ca33e9d9d840ef:Lexus
+$ john --format=Raw-MD5 --show accounts.txt
+monika:monika1
+...
+u1014:Danny2026
+
+13 password hashes cracked, 1 left
+$ john --format=Raw-MD5 --show=left accounts.txt
+u1012:$dynamic_0$df4849f2a79137b22cd2806b2af4fd67
+@@ ahct.7:4223 $ hashpipe john.pot | cut -d' ' -f1 | sort | uniq -c
+$ hashpipe john.pot | cut -d' ' -f1 | sort | uniq -c
+   4 MD5SALT
+  13 MD5x01
+hashpipe: no registered type verified these formats; their lines were
+hashpipe: reported unresolved, which is not the same as a wrong password:
+hashpipe:   $pkzip$        1 line(s)
+$ cut -d: -f2 accounts.txt >list.txt
+$ hashpipe john.pot | mdsplit list.txt
+list.txt had 13 hits
+...
+@@ ahct.7:4249 $ head -1 salted.txt
+$ head -1 salted.txt
+v1:aee1abb158b744d51cb90a36aea82103$k7Q
+$ john --format=dynamic_6 --wordlist=words.txt --rules salted.txt
+Loaded 4 password hashes with 4 different salts (dynamic_6 [md5(md5($p).$s) 256/256 AVX2 8x5])
+...
+4g 0:00:00:00 DONE (2026-12-10 13:42) 33.33g/s 28000p/s 112000c/s 112000C/s password..theolder
+@@ ahct.7:4269 $ john --pot=expr.pot --format='dynamic=md5(md5($p).$s)' --wordlist=words.txt --rules salted.txt
+$ john --pot=expr.pot --format='dynamic=md5(md5($p).$s)' --wordlist=words.txt --rules salted.txt
+Loaded 4 password hashes with 4 different salts (dynamic=md5(md5($p).$s) [256/256 AVX2 8x5])
+...
+$ head -1 expr.pot
+@dynamic=md5(md5($p).$s)@43f30fea2334f9a66f2b5cbdd3034a67$#a9:trial
+@@ ahct.7:4287 $ john --pot=ud.pot --format='dynamic=sha1(md5($p).$c1),c1=register' --wordlist=words.dic cust.txt
+$ john --pot=ud.pot --format='dynamic=sha1(md5($p).$c1),c1=register' --wordlist=words.dic cust.txt
+Loaded 2 password hashes with no different salts (dynamic=sha1(md5($p).$c1) [256/256 AVX2 8x2])
+...
+lasvegas         (?)
+monika           (?)
+$ cat bw.john
+896f43eb755d06542bc81a9236d02af9$4f1c09ab
+$ john --pot=ud.pot --format='dynamic=md5(sha1(md5($s.sha1($p))))' --wordlist=words.dic bw.john
+This expression will use the RDP dynamic compiler format.
+Loaded 1 password hash (dynamic=md5(sha1(md5($s.sha1($p)))) [Dynamic RDP])
+...
+turtle1          (?)
+@@ ahct.7:4310 $ cat t8.txt
+$ cat t8.txt
+c07f195e
+$ john --pot=ud.pot --format='dynamic=md5($p)' --wordlist=words.dic t8.txt
+Using default input encoding: UTF-8
+No password hashes loaded (see FAQ)
+@@ ahct.7:4326 $ john --wordlist=words.dic --rules --stdout | mdxfind -m u8888 -f t8.txt stdin
+$ john --wordlist=words.dic --rules --stdout | mdxfind -m u8888 -f t8.txt stdin
+USER_MD5T8 c07f195e:lasvegas
+@@ ahct.7:4340 $ sed -e 's/^\$dynamic_[0-9]*\$//' -e 's/^@[^@]*@\([0-9a-f]*\)\$/\1:/' ud.pot | hashpipe
+$ sed -e 's/^\$dynamic_[0-9]*\$//' -e 's/^@[^@]*@\([0-9a-f]*\)\$/\1:/' ud.pot | hashpipe
+USER_Cust1 4f08f3a926a6f24c003919f3011be5dd3936c264:lasvegas
+USER_Cust1 7659aef572e2ac108c134f0ecd879a22971e93a1:monika
+USER_BWTDT 896f43eb755d06542bc81a9236d02af9:4f1c09ab:turtle1
+@@ ahct.7:4358 $ john --session=long --format=Raw-MD5 --incremental=Alnum --max-run-time=2 accounts.txt
+$ john --session=long --format=Raw-MD5 --incremental=Alnum --max-run-time=2 accounts.txt
+...
+Session 'long' stopped (max run-time reached)
+$ john --status=long
+0g 0:00:00:03  0g/s 464000p/s 464000c/s 464000C/s
+$ john --restore=long
+...
+Session 'long' stopped (max run-time reached)
+@@ ahct.7:4377 $ john --session=n1 --format=Raw-MD5 --incremental=Digits --max-length=6 --node=1/2 accounts.txt
+$ john --session=n1 --format=Raw-MD5 --incremental=Digits --max-length=6 --node=1/2 accounts.txt
+...
+802114           (u1009)
+$ john --session=n2 --format=Raw-MD5 --incremental=Digits --max-length=6 --node=2/2 accounts.txt
+...
+5591             (u1010)

@@ -1,0 +1,226 @@
+# figures of chapter 8, written by mkfigs from the book; do not edit
+@@ ahct.3:39 $ ./make-chasm.sh
+$ ./make-chasm.sh
+$ mkdir out
+$ chasm -r 2 -c out/c < solved.txt
+Midpoint range is +/- 2 characters
+Create rule files for each left/right word lists
+3000 lines processed
+14091 lines written
+330384 total memory used
+$ ls out | head -6
+c.033L
+c.033L.rule
+c.033R
+c.033R.rule
+c.048L
+c.048L.rule
+@@ ahct.3:68 $ mkdir fa
+$ mkdir fa
+$ chasm -a -s -r 2 fa/c < solved.txt
+$ head -4 fa/c.121L fa/c.121R
+==> fa/c.121L <==
+33 crazy
+17 xyzzy
+17 xy
+14 buddy
+
+==> fa/c.121R <==
+11 2008
+11 1234
+11 2009
+8 69
+@@ ahct.3:92 $ for L in out/c.*L; do R=${L%L}R
+$ for L in out/c.*L; do R=${L%L}R
+>   [ -f $R.rule ] && mdxfind -m e1 -f target.hash -r $R.rule $L
+> done > found.txt
+$ hashcat -m 0 -a 1 target.hash out/c.121L out/c.121R
+@@ ahct.3:165 $ echo sometexthere | slider 8 10
+$ echo sometexthere | slider 8 10
+sometexthe
+sometexth
+sometext
+ometexther
+...
+@@ ahct.3:187 $ slider 8 16 < page.txt > en.cand
+$ slider 8 16 < page.txt > en.cand
+$ wc -l < en.cand
+3240
+$ mdxfind -m e1 -f en.hash en.cand 2>/dev/null | grep -c '^MD5x01'
+36
+$ printf ':\n@ \n' > sp.rule
+$ mdxfind -m e1 -f en.hash -r sp.rule en.cand 2>/dev/null | grep -c '^MD5x01'
+60
+@@ ahct.3:214 $ slider 8 16 < greek.txt > el.slider
+$ slider 8 16 < greek.txt > el.slider
+$ uslider 8 16 < greek.txt > el.uslider
+$ mkdir wc
+$ wlclass wc/el < el.slider
+wc/el: 4770 line(s), 61770 byte(s) in, 0 carried $HEX[]
+  empty                       0    0.00%
+  ascii                       0    0.00%
+  utf8                     1480   31.03%
+  cp-undetermined          3290   68.97%
+  nonutf8                     0    0.00%
+  hexception                  0    0.00%
+@@ ahct.3:286 $ printf ':\n@ \nl @ \n' > r.rule
+$ printf ':\n@ \nl @ \n' > r.rule
+$ uslider -p 8 20 < script.txt | mdxfind -m e1 -f media.hash -r r.rule stdin
+$ sed -E 's#</?i>##g' film.srt | uslider -p 8 20
+$ sed -E 's/^\[[0-9:]+\] <@?[^>]*> //; s#https?://[^ ]+##g; s/ #[A-Za-z0-9_]+//g' \
+    chat.log > chat.clean
+@@ ahct.3:378 $ ./make-pcfg.sh
+$ ./make-pcfg.sh
+$ pcfg -t train.txt -g g
+...
+pcfg: training complete. 20000 passwords in 0.13s
+...
+$ pcfg -i -g g
+...
+Base structures: 145
+...
+Top 20 base structures:
+   40.00%  M
+   29.66%  D8
+    3.74%  A6D2
+    3.40%  A6Y1
+...
+$ pcfg -G -g g -n 1000000 | mdxfind -m e1 -f target.hash stdin
+@@ ahct.3:431 $ pcfg -D -g g -t target.txt
+$ pcfg -D -g g -t target.txt
+...
+  reachable:          2250 (45.0%)
+  missed:             2750 (55.0%)
+...
+  of the missed, OMEN writes: 2499 (50.0%) — the M structure, 40.0% of A's base-structure probability
+  reachable with OMEN: 4749 (95.0%)
+...
+Why passwords are missed (primary blocker, exclusive)
+  base structure                  8  (0.2% of B)
+  alpha word                    300  (6.0% of B)
+  leet mask                       6  (0.1% of B)
+  digit string                 2436  (48.7% of B)
+...
+Gap closure simulation (adding B's missing entries to A)
+  step                          reachable
+  + digit string               93.7%
+  + alpha word                 99.6%
+...
+@@ ahct.3:493 $ hashcat -m 0 -a 4 target.hash /path/to/grammar
+$ hashcat -m 0 -a 4 target.hash /path/to/grammar
+$ hashcat -m 0 -a 4 target.hash default-passwords
+$ hashcat -a 4 --stdout --limit 1000000 /path/to/grammar
+@@ ahct.3:512 $ pcfg -t train.txt -g g
+$ pcfg -t train.txt -g g
+$ hashcat -m 0 -a 4 target.hash g
+@@ ahct.3:609 $ ./make-emoji.sh
+$ ./make-emoji.sh
+$ mdxfind -m e1 -f target.hash -k top.txt words.dic | wc -l
+212
+$ LC_ALL=C sed $'s/\xef\xb8\x8f$//' top.txt > plain.txt
+$ printf '%s\n' 👍 🙏 👏 💪 👌 👉 🤦 🤷 > hands.txt
+$ for t in 🏻 🏼 🏽 🏾 🏿; do sed "s/\$/$t/" hands.txt; done > toned.txt
+$ awk '{print $0 $0; print $0 $0 $0}' top.txt plain.txt > repeat.txt
+$ cat top.txt plain.txt toned.txt repeat.txt > k.all
+$ rling k.all keys.txt 2>/dev/null
+$ wc -l < keys.txt
+199
+$ mdxfind -m e1 -f target.hash -k keys.txt words.dic | wc -l
+333
+$ mdxfind -m e1 -f target.hash -n '?d?{1,3}' -k keys.txt words.dic | wc -l
+169
+@@ ahct.3:641 $ sed 's/.*/^"&"/' keys.txt > emoji.rule
+$ sed 's/.*/^"&"/' keys.txt > emoji.rule
+$ sed 's/.*/c $"&"/' keys.txt >> emoji.rule
+$ mdxfind -m e1 -f target.hash -8 -r emoji.rule words.dic | wc -l
+214
+$ mdxfind -m e1 -f target.hash -r emoji.rule words.dic | wc -l
+0
+@@ ahct.3:670 $ mdxfind -m e1 -f target.hash -n '?[\xE2]?[\x98\x99]?[\x80-\xBF]' words.dic | wc -l
+$ mdxfind -m e1 -f target.hash -n '?[\xE2]?[\x98\x99]?[\x80-\xBF]' words.dic | wc -l
+103
+$ E=$'\xF0\x9F''?[\x98\x99]?[\x80-\xBF]'
+$ mdxfind -m e1 -f target.hash "$E$E$E" | wc -l
+81
+$ mdxfind -m e1 -f target.hash "$E$E$E$E" | wc -l
+69
+@@ ahct.3:689 $ hashcat -m 0 -a 3 --hex-charset -1 9899 -2 8081...bebf -3 f0 -4 9f target.hash '?3?4?1?2?3?4?1?2?3?4?1?2'
+$ hashcat -m 0 -a 3 --hex-charset -1 9899 -2 8081...bebf -3 f0 -4 9f target.hash '?3?4?1?2?3?4?1?2?3?4?1?2'
+@@ ahct.3:706 $ W=$'\xF0\x9F''?[\x8C-\x9B]?[\x80-\xBF]'
+$ W=$'\xF0\x9F''?[\x8C-\x9B]?[\x80-\xBF]'
+$ printf ':\nc\n' > case.rule
+$ mdxfind -m e1 -f left.hash -r case.rule -n "$W" words.dic | tee wide.1 | wc -l
+60
+$ mdxfind -m e1 -f left.hash -N "$W" words.dic | tee wide.2 | wc -l
+18
+$ mdxfind -m e1 -f left.hash -n "?d?{1,3}$W" words.dic | tee wide.3 | wc -l
+23
+@@ ahct.3:724 $ cat wide.* | cut -d: -f2- | rehex -u | LC_ALL=C sed 's/[ -~]//g' | sort -u > learned.txt
+$ cat wide.* | cut -d: -f2- | rehex -u | LC_ALL=C sed 's/[ -~]//g' | sort -u > learned.txt
+$ awk '{print $0; print $0 $0; print $0 $0 $0}' learned.txt > lkeys.txt
+$ mdxfind -m e1 -f left2.hash -k lkeys.txt words.dic | wc -l
+14
+@@ ahct.3:770 $ ./make-keylog.sh
+$ ./make-keylog.sh
+$ sed -n 1,8p keylog.txt
+[2026-03-01 00:43:01] [Log in - Forum]
+ntahoe[TAB]balloons32[ENTER]
+[2026-03-01 01:43:40] [Search - Browser]
+monika chewy stalin[ENTER]
+[2026-03-01 02:46:39] [Log in - Forum]
+shawk[TAB][CTRL+V][ENTER]
+[2026-03-01 03:41:16] [VPN Login]
+txyzzy[TAB]adult24[BACKSPACE][BACKSPACE]34[ENTER]
+$ grep -o '\[[A-Z+]*\]' keylog.txt | sort | uniq -c
+  81 [BACKSPACE]
+  30 [CTRL+V]
+ 280 [ENTER]
+  51 [LEFT]
+  51 [RIGHT]
+ 240 [TAB]
+@@ ahct.3:801 $ cat replay.awk
+$ cat replay.awk
+/^\[[0-9-]+ [0-9:]+\] \[/ { next }
+{
+    s = $0; buf = ""; cur = 0; paste = 0
+    while (s != "") {
+        if (match(s, /^\[[A-Z+]+\]/)) {
+            k = substr(s, 2, RLENGTH - 2); s = substr(s, RLENGTH + 1)
+            if (k == "BACKSPACE" && cur > 0) { buf = substr(buf, 1, cur - 1) substr(buf, cur + 1); cur-- }
+            else if (k == "DEL") buf = substr(buf, 1, cur) substr(buf, cur + 2)
+            else if (k == "LEFT" && cur > 0) cur--
+            else if (k == "RIGHT" && cur < length(buf)) cur++
+            else if (k == "CTRL+V") paste = 1
+            else if (k == "TAB" || k == "ENTER") {
+                if (buf != "" && !paste) print buf
+                buf = ""; cur = 0; paste = 0
+            }
+        } else {
+            buf = substr(buf, 1, cur) substr(s, 1, 1) substr(buf, cur + 1); cur++
+            s = substr(s, 2)
+        }
+    }
+}
+$ grep -v '^\[2026' keylog.txt | sed -E 's/\[[A-Z+]+\]/ /g' | tr -s ' ' '\n' > naive.txt
+$ mdxfind -m e1 -f target.hash naive.txt | wc -l
+119
+$ awk -f replay.awk keylog.txt > replay.txt
+$ mdxfind -m e1 -f target.hash replay.txt | wc -l
+170
+@@ ahct.3:853 $ grep -c Anmelden keylog.txt
+$ grep -c Anmelden keylog.txt
+25
+$ tr yzYZ zyZY < replay.txt > swap.txt
+$ cat replay.txt swap.txt > rs.txt
+$ mdxfind -m e1 -f target.hash rs.txt | wc -l
+195
+@@ ahct.3:875 $ head -5 stealer.txt
+$ head -5 stealer.txt
+URL: https://vpn.example/login
+Username: tbruins
+Password: Glenda2012
+Application: Browser
+===============
+$ awk '/^Password: /{print substr($0, 11)}' stealer.txt > stealer.words
+$ mdxfind -m e1 -f target.hash stealer.words | wc -l
+80

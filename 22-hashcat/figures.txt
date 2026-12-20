@@ -1,0 +1,150 @@
+# figures of chapter 22, written by mkfigs from the book; do not edit
+@@ ahct.7:3486 $ hashcat -m 0 -a 0 --potfile-disable -o a0.out a0.hash words.txt -r case.rule
+$ hashcat -m 0 -a 0 --potfile-disable -o a0.out a0.hash words.txt -r case.rule
+...
+Status...........: Exhausted
+Guess.Base.......: Feed (words.txt)
+Guess.Mod........: Rules (case.rule), 3 rules
+Recovered........: 30/40 (75.00%) Digests, 30 (75.00%) new
+Progress.........: 300/300 (100.00%)
+@@ ahct.7:3509 $ hashcat --identify one.hash
+$ hashcat --identify one.hash
+The following 23 hash-modes match the structure of your input hash:
+...
+      0 | MD5                                                        | Raw Hash
+...
+@@ ahct.7:3530 $ hashcat -m 10 -a 0 --potfile-disable -o salted.out salted.hash words.txt
+$ hashcat -m 10 -a 0 --potfile-disable -o salted.out salted.hash words.txt
+...
+Recovered........: 150/200 (75.00%) Digests, 150 (75.00%) new, 150/200 (75.00%) Salts
+$ head -2 salted.out
+0002ee6cd01746e185e3cde325222298:nrjmzepi:overlord
+054b49ddbf7331f14af22376005e03af:2mh42ssp:jimi
+@@ ahct.7:3546 $ hashcat -m 0 -a 0 --username --potfile-disable -o user.out user.hash words.txt
+$ hashcat -m 0 -a 0 --username --potfile-disable -o user.out user.hash words.txt
+...
+Recovered........: 14/19 (73.68%) Digests, 14 (73.68%) new
+$ wc -l < user.out
+14
+@@ ahct.7:3562 $ hashcat -m 0 -a 0 --username --potfile-path=user.pot user.hash words.txt
+$ hashcat -m 0 -a 0 --username --potfile-path=user.pot user.hash words.txt
+$ hashcat -m 0 --username --potfile-path=user.pot --show user.hash | head -2
+user00:23c990802b7e9346f73eff816349bf08:toejam
+user01:056f2914fd9a607d48f5491a53b4deb5:jessie
+$ hashcat -m 0 --username --potfile-path=user.pot --show user.hash | wc -l
+15
+$ hashcat -m 0 --username --potfile-path=user.pot --left user.hash | wc -l
+5
+@@ ahct.7:3587 $ hashcat -m 0 -a 0 --potfile-disable -o a0.out a0.hash words.txt -r case.rule
+$ hashcat -m 0 -a 0 --potfile-disable -o a0.out a0.hash words.txt -r case.rule
+$ mdsplit -t MD5x01 a0.hash < a0.out
+...
+Total 30 hashes found
+$ wc -l < a0.MD5x01; wc -l < a0.hash
+30
+10
+@@ ahct.7:3606 $ hashcat -m 0 --potfile-disable --quiet ctl.hash ctl.txt
+$ hashcat -m 0 --potfile-disable --quiet ctl.hash ctl.txt
+3345679e31e4068f54ba0b5ee00007c0:$HEX[74616209776f7264]
+@@ ahct.7:3654 $ hashcat -m 0 -a 1 --potfile-disable -o a1.out a1.hash words.txt words.txt -r case.rule
+$ hashcat -m 0 -a 1 --potfile-disable -o a1.out a1.hash words.txt words.txt -r case.rule
+...
+Recovered........: 10/20 (50.00%) Digests, 10 (50.00%) new
+Progress.........: 30000/30000 (100.00%)
+$ head -2 a1.out
+1a70d1e53d32df5f091ecfe3cedb7618:Dominicksmalls
+3f8c8b7851af4b506f917c291dba540c:visualgary
+@@ ahct.7:3674 $ hashcat -m 0 -a 3 --potfile-disable -o a3u.out a3.hash '?u?l?l?l?d?d'
+$ hashcat -m 0 -a 3 --potfile-disable -o a3u.out a3.hash '?u?l?l?l?d?d'
+...
+Recovered........: 10/30 (33.33%) Digests, 10 (33.33%) new
+Progress.........: 45697600/45697600 (100.00%)
+$ hashcat -m 0 -a 3 --potfile-disable -o a3c.out a3.hash -1 '?l?d' '?1?1?1?1?1?1'
+...
+Recovered........: 10/30 (33.33%) Digests, 10 (33.33%) new
+Progress.........: 2176782336/2176782336 (100.00%)
+@@ ahct.7:3696 $ hashcat -m 0 -a 6 --potfile-disable -o a6.out a6.hash words.txt '?d?d?d'
+$ hashcat -m 0 -a 6 --potfile-disable -o a6.out a6.hash words.txt '?d?d?d'
+...
+Recovered........: 10/20 (50.00%) Digests, 10 (50.00%) new
+$ hashcat -m 0 -a 7 --potfile-disable -o a7.out a7.hash '?d?d' words.txt
+...
+Recovered........: 10/20 (50.00%) Digests, 10 (50.00%) new
+$ hashcat -m 0 -a 12 --potfile-disable -o a12.out a12.hash '!?w?d?d' words.txt
+...
+Recovered........: 10/20 (50.00%) Digests, 10 (50.00%) new
+$ head -2 a12.out
+38109e59440023c1054a7e1049ad975b:!capslock42
+3c7e2dde46bc8f92b69148ca945ee11a:!cody74
+@@ ahct.7:3737 $ cat leet.table
+$ cat leet.table
+a	@
+o	0
+s	$
+$ hashcat -m 0 -a 5 --potfile-disable -o a5.out a5.hash words.txt leet.table
+...
+Recovered........: 10/20 (50.00%) Digests, 10 (50.00%) new
+Progress.........: 336/336 (100.00%)
+$ head -3 a5.out
+0182b41add995ad0b6537bfd523e58d7:g@tsby
+2b8807fbe20fe1943f9a3db161074ac8:reynold$
+4445e48503986bdc2cbf6302e2f439a4:eps0n
+@@ ahct.7:3765 $ head -1 a9.hash
+$ head -1 a9.hash
+j.barlow:d26365156c02dae9061fa03134eacd74:kszvxrhe
+$ hashcat -m 10 -a 9 --username --potfile-disable -o a9.out a9.hash phases=words,rules
+...
+Status...........: Cracked
+Recovered........: 10/10 (100.00%) Digests, 10 (100.00%) new, 10/10 (100.00%) Salts
+Progress.........: 70/30030 (0.23%)
+$ head -2 a9.out
+04e7cdd688215f2d6ddc649a4814df04:wkkovarw:colter1
+21ad78bf54f4e261b04293366ffa4073:xmibkcas:stroud1
+@@ ahct.7:3789 $ hashcat -m 0 -a 10 --potfile-disable -o a10.out a10.hash words.txt pw-max=24 elem-cnt-max=3
+$ hashcat -m 0 -a 10 --potfile-disable -o a10.out a10.hash words.txt pw-max=24 elem-cnt-max=3
+...
+Recovered........: 10/20 (50.00%) Digests, 10 (50.00%) new
+Progress.........: 1010100/1010100 (100.00%)
+$ head -1 a10.out
+347bc66b033c687c50d87aaee2682f86:reynoldsindiangatsby
+@@ ahct.7:3813 $ cat tokens.txt
+$ cat tokens.txt
+ka
+zu
+mir
+tol
+ven
+dro
+pa
+sel
+$ hashcat -m 0 -a 13 --potfile-disable -o a13.out a13.hash -1 tokens.txt '?1?1?d'
+...
+Recovered........: 10/20 (50.00%) Digests, 10 (50.00%) new
+Progress.........: 640/640 (100.00%)
+@@ ahct.7:3844 $ hashcat -m 4000 --hash-recipe 'sha1(md5(pass) . "register")' cust.txt words.dic
+$ hashcat -m 4000 --hash-recipe 'sha1(md5(pass) . "register")' cust.txt words.dic
+...
+4f08f3a926a6f24c003919f3011be5dd3936c264:lasvegas
+7659aef572e2ac108c134f0ecd879a22971e93a1:monika
+@@ ahct.7:3858 $ cat bw.txt
+$ cat bw.txt
+896f43eb755d06542bc81a9236d02af9*4f1c09ab
+$ hashcat -m 4000 --hash-recipe 'md5(sha1(md5(salt . sha1(pass))))' bw.txt words.dic
+...
+896f43eb755d06542bc81a9236d02af9*4f1c09ab:turtle1
+@@ ahct.7:3873 $ hashcat -m 4000 --hash-recipe 'trunc(md5(pass), 8)' t8.txt words.dic
+$ hashcat -m 4000 --hash-recipe 'trunc(md5(pass), 8)' t8.txt words.dic
+--hash-recipe is invalid, the result must keep at least 16 hex characters, mode 4000 compares 8 to 16 bytes:
+  trunc(md5(pass), 8)
+        ^
+@@ ahct.7:3902 $ hashcat -m 0 -a 3 --session ahct --runtime=5 s.hash '?a?a?a?a?a?a?a?a'
+$ hashcat -m 0 -a 3 --session ahct --runtime=5 s.hash '?a?a?a?a?a?a?a?a'
+...
+Status...........: Aborted (Runtime)
+To continue this session, run hashcat with --restore, which prints the command for it.
+$ hashcat --session ahct --restore
+hashcat (v8.1.0) starting in restore mode
+A restore file holds the whole command line of the session it belongs to, and hashcat does
+not run it for you. What this one holds is below.
+Read it, then run it yourself if it is what you expect:
+  hashcat --restore-position -m 0 -a 3 --session ahct --runtime=5 s.hash '?a?a?a?a?a?a?a?a'

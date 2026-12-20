@@ -1,0 +1,221 @@
+# figures of chapter 7, written by mkfigs from the book; do not edit
+@@ ahct.2:3127 $ hx -p 'GrÃ¼ÃŸe' 'convert(pass, "utf8", "cp1252")'
+$ hx -p 'GrÃ¼ÃŸe' 'convert(pass, "utf8", "cp1252")'
+Grüße
+@@ ahct.2:3289 $ ./make-mojibake.sh
+$ ./make-mojibake.sh
+$ wc -l mj.words mj.txt
+      90 mj.words
+      90 mj.txt
+     180 total
+$ mdxfind -m e1 -f mj.txt mj.words 2>/dev/null | tee mj.res | wc -l
+      30
+$ hx 'convert(pass, "cp1252", "utf8")' < mj.words > mj.1252
+$ hx 'convert(pass, "cp1251", "utf8")' < mj.words > mj.1251
+$ head -3 mj.1252 mj.1251
+==> mj.1252 <==
+Ð¾Ð±Ð»Ð°ÐºÐ¾
+Ð¾Ð»ÑŒÐ³Ð°
+Ð¿Ð°Ñ€Ð¾Ð»ÑŒ
+
+==> mj.1251 <==
+РѕР±Р»Р°РєРѕ
+РѕР»СЊРіР°
+РїР°СЂРѕР»СЊ
+$ cat mj.1252 mj.1251 | mdxfind -m e1 -f mj.txt stdin 2>/dev/null | tee -a mj.res | wc -l
+      60
+@@ ahct.2:3325 $ getpass < mj.res | wlclass -c -s -H mjr 2>&1 | grep -v ' 0 *0.00%'
+$ getpass < mj.res | wlclass -c -s -H mjr 2>&1 | grep -v ' 0 *0.00%'
+mjr: 90 line(s), 3016 byte(s) in, 90 carried $HEX[]
+  utf8-latin                 15   16.67%
+  utf8-cyrillic              15   16.67%
+  utf8-mojibake              60   66.67%
+@@ ahct.2:3341 $ for cp in cp1252 cp1251; do
+$ for cp in cp1252 cp1251; do
+>   hx "convert(pass, \"utf8\", \"$cp\", \"fail\")" < mjr.utf8-mojibake
+> done | grep . > mj.undone
+$ wc -l < mj.undone
+      60
+$ head -4 mj.undone
+róża
+pingüino
+bär
+français
+@@ ahct.2:3364 $ encforce -s -r -e windows-1251 -e windows-1252 -e koi8-r -e utf-8 'РїР°СЂРѕР»СЊ' 2>/dev/null
+$ encforce -s -r -e windows-1251 -e windows-1252 -e koi8-r -e utf-8 'РїР°СЂРѕР»СЊ' 2>/dev/null
+[input: РїР°СЂРѕР»СЊ]
+  1000  encode Windows-1251: пароль
+   588  decode Windows-1251: Р С—Р В°РЎР‚Р С•Р В»РЎРЉ
+   497  decode Windows-1252: Ð Ñ—Ð Â°Ð¡Ð‚Ð Ñ•Ð Â»Ð¡ÐŠ
+@@ ahct.2:3451 $ hx -L -p x -f dec1252.hx 2>/dev/null
+$ hx -L -p x -f dec1252.hx 2>/dev/null
+cp1252@postgresql/8.3.0             U+0000 00 -> refused
+cp1252@apple/macos10.7,cp1252@citrus/macos14,cp1252@glibc/2.15,cp1252@glibc/2.30,
+  cp1252@glibc/2.31,cp1252@glibc/2.35,cp1252@java/1.8.0_362,cp1252@libiconv/1.7,
+  cp1252@libiconv/1.8,cp1252@libiconv/1.9.1,cp1252@libiconv/1.18,
+  cp1252@postgresql/8.3.0,cp1252@python/3.4.3
+                                    U+0081 81 -> refused
+cp1252@citrus/freebsd13.2           U+0081 81 -> no exact mapping, writes
+cp1252@musl/1.1.24                  U+0081 81 -> no exact mapping, writes 2a
+cp1252@php/5.2.0,cp1252@php/7.1.16  U+0081 81 -> no exact mapping, writes 81
+cp1252@php/8.1.0,cp1252@solaris/10u9
+                                    U+0081 81 -> no exact mapping, writes 3f
+...
+cp1252@php/7.1.16                   U+fffd 3f -> 9d
+@@ ahct.2:3524 $ hx -L -p 'Łódź2024' -f lodz.hx 2>/dev/null
+for cs in charsets("cp1252@*") { emit(convert(pass, "utf8", cs), cs) };
+emit(convert(pass, "utf8", "cp1252", "bestfit"), "bestfit");
+o = "";
+for i = 0 to sub(ulength(pass), 1) { o = o . convert(ucut(pass, i, 1), "utf8", "cp1252", "fail") };
+emit(o, "discard")
+$ hx -L -p 'Łódź2024' -f lodz.hx 2>/dev/null
+cp1252@windows/98,cp1252@windows/xp,cp1252@windows/10,cp1252@mysql/5.0.37,
+  cp1252@mysql/5.5.3,cp1252@mysql/5.6.2,cp1252@php/5.2.0,cp1252@php/7.1.16,
+  cp1252@php/8.1.0,cp1252@solaris/10u9                  $HEX[3ff3643f32303234]
+cp1252@citrus/freebsd13.2,cp1252@citrus/macos14         $HEX[4cf364b47a32303234]
+cp1252@musl/1.1.24                                      $HEX[2af3642a32303234]
+cp1252@oracle/10.1.0.5,bestfit                          $HEX[4cf3647a32303234]
+discard                                                 $HEX[f36432303234]
+@@ ahct.2:3803 $ hx -p pé 'hex(convert(pass, "utf8", "cp850", "upper_oem", "bestfit"))'
+$ hx -p pé 'hex(convert(pass, "utf8", "cp850", "upper_oem", "bestfit"))'
+5090
+$ hx -p pé 'hex(convert(pass, "utf8", "cp866", "upper_oem", "bestfit"))'
+5045
+$ hx -p пароль 'hex(convert(pass, "utf8", "cp866", "upper_oem", "bestfit"))'
+8f80908e8b9c
+$ cat words.txt
+pé
+пароль
+$HEX[5090]
+$HEX[5045]
+$HEX[8f80908e8b9c]
+$ mdxfind -m e379 -f hashes.txt words.txt
+LMx01 36cfb8595f2839efaad3b435b51404ee:$HEX[5090]
+LMx01 8af054c0d18b4948aad3b435b51404ee:$HEX[8f80908e8b9c]
+LMx01 fff9d11e8bb05983aad3b435b51404ee:PE
+@@ ahct.2:3841 $ hx -p пароль 'for cs in charsets("windows") {
+$ hx -p пароль 'for cs in charsets("windows") {
+    t = convert(pass, "utf8", cs, "fail");
+    if t { emit(md5(t), cs) }
+}'
+cp932  9f592a99697ac2f93544ad71d9f79119
+cp936  95ac59d9c79f94fd6f1dc3b01cd314a8
+cp949  34c97bf36ac055963fbea0bace1bb835
+cp1251  749789e4982b0c563f6729aac100a614
+@@ ahct.2:3922 $ hx -L -p 'Łódź2024' 'for cs in charsets("cp1252@*") {
+$ hx -L -p 'Łódź2024' 'for cs in charsets("cp1252@*") {
+    emit(md5(convert(pass, "utf8", cs)), cs)
+}' 2>/dev/null | grep 97d88708
+cp1252@musl/1.1.24  97d887084fd96755dc1bc99bbe404126
+@@ ahct.2:3969 $ hx -b -p x 'emit(md5(convert(pass, "utf8", "cp1252@windows/7", "bestfit")))' 2>&1 |
+$ hx -b -p x 'emit(md5(convert(pass, "utf8", "cp1252@windows/7", "bestfit")))' 2>&1 |
+    grep CONVERT
+    1  CONVERT    convert utf8->cp1252#3f7a2e2d0c154fec [bestfit] premap=none
+                  = utf8 -> cp1252@windows/xp|7
+@@ ahct.2:3992 $ hx 'emit(md5(convert(pass, "utf8", "cp1252@windows/95", "bestfit")), "95");
+$ hx 'emit(md5(convert(pass, "utf8", "cp1252@windows/95", "bestfit")), "95");
+emit(md5(convert(pass, "utf8", "cp1252@windows/98", "bestfit")), "98");
+emit(md5(convert(pass, "utf8", "cp1252@windows/xp", "bestfit")), "xp");
+emit(md5(convert(pass, "utf8", "cp1252@windows/7", "bestfit")), "7");
+emit(md5(convert(pass, "utf8", "cp1252@windows/10", "bestfit")), "10")' <two.txt
+95  de4106f5a6960589e6c4e28497cae394
+98  c6586625b6775210694555cf504de28d
+xp  c6586625b6775210694555cf504de28d
+7   c6586625b6775210694555cf504de28d
+10  c6586625b6775210694555cf504de28d
+95  7413eb397f4903106ef35cd1e6b890ec
+98  7413eb397f4903106ef35cd1e6b890ec
+xp  7413eb397f4903106ef35cd1e6b890ec
+7   7413eb397f4903106ef35cd1e6b890ec
+10  c7697543491ededa56b7de5766fb8692
+@@ ahct.2:4038 $ hx -p 'Łódź2024' 'for cs in charsets("cp1252@php") {
+$ hx -p 'Łódź2024' 'for cs in charsets("cp1252@php") {
+    emit(md5(convert(pass, cs, "utf8")), cs)
+}'
+cp1252@php/5.2.0   6f1de9e3d281bf1ebecbee96abf10ab6
+cp1252@php/7.1.16  d4e8cbbab9f4609792a42fb681c2bbe5
+cp1252@php/8.1.0   f2727b7ff9f7c4fcadb46a43efd2ddc6
+cp1252@php/8.1.15  b06975e52285baf5091d447630c5460e
+@@ ahct.2:4157 $ hx -p 'Allez les Bleus !' 'for cs in charsets("cp1252@windows") {
+$ hx -p 'Allez les Bleus !' 'for cs in charsets("cp1252@windows") {
+    emit(md5(convert(pass, "utf8", cs, "bestfit")), cs)
+}'
+cp1252@windows/95  7413eb397f4903106ef35cd1e6b890ec
+cp1252@windows/10  c7697543491ededa56b7de5766fb8692
+@@ ahct.2:4202 $ wlclass -c -s -H mix < mix.txt 2>&1 | grep -v ' 0 *0.00%'
+$ wlclass -c -s -H mix < mix.txt 2>&1 | grep -v ' 0 *0.00%'
+mix: 1765 line(s), 19250 byte(s) in, 20 carried $HEX[]
+  empty                       5    0.28%
+  crypt                      10    0.57%
+  gen-apple                  10    0.57%
+  hex32                      30    1.70%
+  hextrunc                   20    1.13%
+  b64                        20    1.13%
+  entity                     10    0.57%
+  ascii                    1000   56.66%
+  cp-undetermined           160    9.07%
+  nonutf8                    20    1.13%
+  utf8-latin                192   10.88%
+  utf8-cyrillic             168    9.52%
+  utf8-greek                 40    2.27%
+  utf8-han                    4    0.23%
+  utf8-kana                  16    0.91%
+  utf8-mojibake              60    3.40%
+@@ ahct.2:4251 $ cat twice.txt
+$ cat twice.txt
+password
+$HEX[73756761723a3432]
+$HEX[244845585b373337353637363137323361333433325d]
+$HEX[244845585b3662363963353966363933315d]
+$HEX[244845585b323434383435353835623337333433373335333733323337333433363633333633353333333135645d]
+$ wlclass tw < twice.txt
+tw: 5 line(s), 225 byte(s) in, 4 carried $HEX[]
+  3 line(s) were wrapped more than once and were unwrapped to the innermost payload:
+    $HEX[] depth 2               2
+    $HEX[] depth 3               1
+  empty                       0    0.00%
+  ascii                       2   40.00%
+  utf8                        0    0.00%
+  cp-undetermined             0    0.00%
+  nonutf8                     0    0.00%
+  hexception                  3   60.00%
+$ cat tw.hexception
+$HEX[73756761723a3432]
+$HEX[6b69c59f6931]
+turtle1
+@@ ahct.2:4322 $ iconv -f cp1251 -t utf-8 mix.cp-undetermined > as-cp1251.txt
+$ iconv -f cp1251 -t utf-8 mix.cp-undetermined > as-cp1251.txt
+$ iconv -f cp1252 -t utf-8 mix.cp-undetermined > as-cp1252.txt
+$ wlclass -s a < as-cp1251.txt 2>/dev/null; grep -E '^  cyr|^  lat|VERDICT' a.script
+  cyrillic                160  100.00%
+    VERDICT: too little evidence to type  (19 observation(s))
+$ wlclass -s b < as-cp1252.txt 2>/dev/null; grep -E '^  cyr|^  lat|VERDICT' b.script
+  latin                   160  100.00%
+    VERDICT: leans Scandinavian  (46 observation(s))
+@@ ahct.2:4341 $ sed 's/[0-9]*$//' as-cp1251.txt | grep -cxFf cyr.dic
+$ sed 's/[0-9]*$//' as-cp1251.txt | grep -cxFf cyr.dic
+100
+$ sed 's/[0-9]*$//' as-cp1252.txt | grep -cxFf de.dic
+60
+@@ ahct.2:4362 $ for f in mix.utf8-latin mix.utf8-cyrillic; do
+$ for f in mix.utf8-latin mix.utf8-cyrillic; do
+    wlclass -q -s t < $f; echo "$f: $(grep VERDICT t.script)"; done
+mix.utf8-latin:     VERDICT: probably Polish  (145 observation(s))
+mix.utf8-cyrillic:     VERDICT: too little evidence to type  (22 observation(s))
+@@ ahct.2:4383 $ tr -s ' \t' '\n\n' < page.txt | sed 's/^sid=//; s/[.,!?;:"()]*$//; s/^["(]*//' |
+$ tr -s ' \t' '\n\n' < page.txt | sed 's/^sid=//; s/[.,!?;:"()]*$//; s/^["(]*//' |
+    grep -v '^<' > page.words
+$ wlclass -c -s -H page < page.words 2>&1 | grep -v ' 0 *0.00%'
+page: 1748 line(s), 16848 byte(s) in, 0 carried $HEX[]
+  hex32                      15    0.86%
+  b64                        13    0.74%
+  entity                     11    0.63%
+  ascii                     325   18.59%
+  utf8-cyrillic            1384   79.18%
+$ grep VERDICT page.script
+    VERDICT: types as Ukrainian  (316 observation(s))
+@@ ahct.2:4410 $ mdxfind -m e1 -f mix.hex32 mix.ascii 2>/dev/null | wc -l
+$ mdxfind -m e1 -f mix.hex32 mix.ascii 2>/dev/null | wc -l
+11
+$ mdxfind -m e1 -f mix.hex32 words.dic 2>/dev/null | wc -l
+30

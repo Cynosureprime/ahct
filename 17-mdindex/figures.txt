@@ -1,0 +1,96 @@
+# figures of chapter 17, written by mkfigs from the book; do not edit
+@@ ahct.7:2136 Building an index
+$ mdindex -d db build words.dic
+building db from 1 file, 16 threads
+hash types: MD5x01, MD5x02, SHA256x01, NTLMx01, SQL5x01, SHA1x01
+file order is priority: on a duplicate the lowest index wins
+projection  1,000 lines x 6.00 records/line = 6,000 records
+		scratch 117.2 KB, new index 99.6 KB, peak 216.8 KB; 11.8 TB free
+  .../words.dic         1,000 lines     0.0s
+hashed 1,000 lines (7,375 bytes) in 0.0s -- 27.71K lines/sec, 204.40KB/sec
+6,000 records, 0 duplicates dropped, 0.2s
+filter: 2 pages, 12,288 bytes, 10.9 bits per key, 0.3s
+done in 0.7s
+@@ ahct.7:2160 The contents of a database
+$ mdindex -d db info
+database   db
+records    6,000  (102,000 bytes, 0 per bucket average)
+overlay    none; the index is one array
+filter     12,288 bytes, 2 pages, 10.9 bits per key, k=6
+directory  16,777,216 buckets, 134,217,736 bytes
+key        96 bits stored, 24 bits implied by bucket
+types      MD5x01 MD5x02 SHA256x01 NTLMx01 SQL5x01 SHA1x01
+
+ idx            lines            bytes  path
+   0            1,000            7,375  .../words.dic
+
+1,000 lines indexed, 6,000 records (6.00 records per line)
+@@ ahct.7:2185 Looking up a hash list
+$ mdindex -d db <list7.txt
+MD5x01 5f4dcc3b5aa765d61d8327deb882cf99:password
+MD5x02 d11133730574366d9baa6b1de2189891:monika
+2 hits for 2 of 3 hashes, lookup time 0.095s, 0.031542s per hash (31.70 lookups/sec)
+@@ ahct.7:2212 Looking up partial hashes
+$ mdindex -d db 5f4dcc3b5aa765d6
+MD5x01 5f4dcc3b5aa765d61d8327deb882cf99:password
+1 hit for 1 of 1 hashes, lookup time 0.000s, 0.000070s per hash (14.29K lookups/sec)
+$ mdindex -d db 3c3
+SQL5x01 3c3391148c4d30b8c1192ba52f4c8d0cb29c072a:quincy
+SHA1x01 3c3252f62e951f6afc3ddda96d4b78bfa4106306:dork
+SHA256x01 3c30b30005a1335a77f266f586d4939dc73c4dad6e9ff252212350227732d205:hamper
+3 hits for 1 of 1 hashes, lookup time 0.000s, 0.000111s per hash (9.01K lookups/sec)
+@@ ahct.7:2240 Filing mdindex results with mdsplit
+$ mdindex -d db <list7.txt 2>/dev/null | mdsplit list7.txt
+Compact table: 2 hex entries in 8 slots
+2 result lines processed, 2 types found
+MD5x01 MD5x02
+list7.txt had 2 hits
+
+Total 2 hashes found
+$ ls list7.*
+list7.MD5x01  list7.MD5x02  list7.orig  list7.txt
+$ cat list7.txt
+a1e1c88c94d88c30d5d019c42ea5f187
+@@ ahct.7:2259 Verifying mdindex results with hashpipe
+$ mdindex -d db <list7.txt 2>/dev/null | hashpipe
+MD5x01 5f4dcc3b5aa765d61d8327deb882cf99:password
+MD5x02 d11133730574366d9baa6b1de2189891:monika
+@@ ahct.7:2273 Adding a wordlist to an index
+$ mdindex -d db update new.dic
+adding .../new.dic as source 1 (lowest priority)
+updating db: 2 changes, 6,000 records held
+hash types: MD5x01, MD5x02, SHA256x01, NTLMx01, SQL5x01, SHA1x01
+  .../new.dic             2 lines     0.0s
+hashed 2 lines (17 bytes) in 0.0s -- 116.02 lines/sec, 986.14B/sec
+12 new records, 0 already indexed, 0 repeated, 2 probes;
+	overlay holds 12 records (240 bytes), 0.0s
+done in 0.0s
+$ mdindex -d db <list8.txt
+MD5x01 c07f195e1298783ca3f44de411afa826:lasvegas
+SHA1x01 0471105eeb25920b56afe309f19ef54cbdbcd2ac:turtle1
+SHA1x01 3576b3f0dc36db07a4285ac0e32dc2e111bbcf80:method19
+3 hits for 3 of 3 hashes, lookup time 0.091s, 0.030430s per hash (32.86 lookups/sec)
+@@ ahct.7:2299 Checking and compacting the overlay
+$ mdindex -d db check overlay
+db/add.rec: 12 records, 0 out of order, 0 duplicate keys
+$ mdindex -d db compact
+compacting db: folding 12 overlay records into 6,000
+hash types: MD5x01, MD5x02, SHA256x01, NTLMx01, SQL5x01, SHA1x01
+6,012 records, 0 duplicates dropped, 0.3s
+NOTE: db/index.flt was built for a different index.rec (6,000 records); it is not used.
+	'mdindex filter' rebuilds it.
+filter: 2 pages, 12,288 bytes, 10.9 bits per key, 0.4s
+done in 0.7s
+@@ ahct.7:2322 A rewritten source file
+$ mdindex -d db update
+ALERT source 1 .../new.dic was rewritten, not appended to: its first 17 bytes now hash to
+	02f100b635666508a880c75421d6e4af, not 16563fb4544b180127b50b43ab0ae30a.
+FATAL mdindex.c:5647: a source no longer matches the index, so its stored offsets are
+	stale and the words it masked in lower-priority files cannot be recovered without
+	a rescan. Run 'build'.
+@@ ahct.7:2345 Selecting the hash types
+$ mdindex -d db2 -H 0,100 -i 3 build words.dic
+...
+hash types: MD5x01, SHA1x01, MD5x02, MD5x03, SHA1x02, SHA1x03
+...
+6,000 records, 0 duplicates dropped, 0.2s

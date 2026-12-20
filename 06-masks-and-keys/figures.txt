@@ -1,0 +1,92 @@
+# figures of chapter 6, written by mkfigs from the book; do not edit
+@@ ahct.2:2399 $ mdxfind -m e1 -f hashes.txt words.dic | wc -l
+$ mdxfind -m e1 -f hashes.txt words.dic | wc -l
+0
+$ mdxfind -m e1 -f hashes.txt -n '?d?d' words.dic | sort | head -1
+MD5x01 04b1532b5cd449cb9de3e5864a87ce71:progress09
+$ mdxfind -m e1 -f hashes.txt -N '?d?d' words.dic | sort | head -1
+MD5x01 01d719d78161564e052060ad5d1d8d1a:44testing
+$ mdxfind -m e1 -f hashes.txt -n '?d?d?d?d' words.dic | sort | head -1
+MD5x01 02199a9f776abe4e6691904f07efe5d0:jerky1986
+$ mdxfind -m e1 -f hashes.txt -n '?[12]?[09]?d?d' words.dic | sort | head -1
+MD5x01 02199a9f776abe4e6691904f07efe5d0:jerky1986
+$ cat ends.txt
+!
+!!
+#1
+?
+@work
+$ printf ':\nc\n' > case.rule
+$ mdxfind -m e1 -f hashes.txt -r case.rule -n '?d?d' -k ends.txt words.dic | sort | head -1
+MD5x01 042335fcca02005466d312c7b0b082a4:Gooner56!
+@@ ahct.2:2439 $ mdxfind -m e1 -f hashes.txt -n '?d?{0,4}' words.dic > found.txt
+$ mdxfind -m e1 -f hashes.txt -n '?d?{0,4}' words.dic > found.txt
+...
+-N/-n: 5 mask pairs, 11111 mask candidates per word in all, run in this order:
+    1  -N (none)           -n (none)           1
+    2  -N (none)           -n ?d               10
+    3  -N (none)           -n ?d?d             100
+    4  -N (none)           -n ?d?d?d           1000
+    5  -N (none)           -n ?d?d?d?d         10000
+...
+Solves per mask pair:
+    1  -N (none)           -n (none)                      1 candidates/word  0 solved
+    2  -N (none)           -n ?d                         10 candidates/word  0 solved
+    3  -N (none)           -n ?d?d                      100 candidates/word  100 solved
+    4  -N (none)           -n ?d?d?d                   1000 candidates/word  0 solved
+    5  -N (none)           -n ?d?d?d?d                10000 candidates/word  99 solved
+@@ ahct.2:2501 $ echo fred > one.txt
+$ echo fred > one.txt
+$ mdxfind -m e1 -z -n '?d?w?d' one.txt | head -2
+MD5x01 0a2d09880d8c8c2ab55096e3fed520b8:0fred0
+MD5x01 e74121e194c4990567420102cf9edfe4:0fred1
+$ mdxfind -m e1 -z -n '?w?s?w' one.txt | head -2
+MD5x01 cf6fb675efcee96543a5c0f5f6239531:fred fred
+MD5x01 f01d77fd5bc05e434c2e5b59e872deb2:fred!fred
+$ mdxfind -m e1 -z -n '?w?d?d?W' one.txt | head -2
+MD5x01 b4fb4d51a0fceb110bf3c1f45a351cf8:fred00FRED
+MD5x01 f75be7314e08afbc3ece1d6e46d827f3:fred01FRED
+$ mdxfind -m e1 -z -n '?q?w?d?d' -k ends.txt one.txt | head -1
+MD5x01 528347a6cd1b6e79881c50d50ad8d568:!fred00
+@@ ahct.2:2532 $ mdxfind -m e1 -f place.txt -n '?w?s?w' words.dic | sort | head -2
+$ mdxfind -m e1 -f place.txt -n '?w?s?w' words.dic | sort | head -2
+MD5x01 05018285898512d37520a764abc4bbb2:beebee%beebee
+MD5x01 0c93dec4fa41349c1e4d4c71456cca23:member_member
+@@ ahct.2:2547 $ cat incr.hcmask
+$ cat incr.hcmask
+?l?d?u,?l?d,?l?d*!$@_,?1?2?2?2?2?2?2?3?3?3?3?d?d?d?d
+$ hashcat -m 0 -a 3 --increment hashes.txt incr.hcmask
+@@ ahct.2:2560 $ mdxfind -m e1 -f hashes.txt '?[a-zA-Z0-9]?[a-z0-9]?{0,6}'
+$ mdxfind -m e1 -f hashes.txt '?[a-zA-Z0-9]?[a-z0-9]?{0,6}'
+$ mdxfind -m e1 -f hashes.txt '?[a-zA-Z0-9]?[a-z0-9]?{6}?[a-z0-9*!$@_]?{1,4}'
+$ mdxfind -m e1 -f hashes.txt '?[a-zA-Z0-9]?[a-z0-9]?{6}?[a-z0-9*!$@_]?{4}?d?{1,4}'
+@@ ahct.2:2579 $ mdxfind -m e1 -f hashes.txt '?[a-zA-Z0-9]?[a-z0-9]?{0,6}?[a-z0-9*!$@_]?{0,4}?d?{0,4}'
+$ mdxfind -m e1 -f hashes.txt '?[a-zA-Z0-9]?[a-z0-9]?{0,6}?[a-z0-9*!$@_]?{0,4}?d?{0,4}'
+@@ ahct.2:2601 $ hashcat -m 0 -a 6 hashes.txt words.dic '?d?d'
+$ hashcat -m 0 -a 6 hashes.txt words.dic '?d?d'
+$ hashcat -m 0 -a 7 hashes.txt '?d?d' words.dic
+$ hashcat -m 0 -a 6 hashes.txt words.dic -1 12 -2 09 '?1?2?d?d'
+$ hashcat -m 0 -a 12 hashes.txt -j c '?w?d?d?q' words.dic ends.txt
+@@ ahct.2:2623 $ echo pass > one.txt; echo r > rev.rule
+$ echo pass > one.txt; echo r > rev.rule
+$ hashcat --stdout -a 12 '?d?w?d' one.txt -j r | head -1
+1ssap2
+$ hashcat --stdout -a 12 '?d?w?d' one.txt -r rev.rule | head -1
+2ssap1
+@@ ahct.2:2644 $ hashcat --stdout -a 3 '?d?d' | sed 's/\(.\)\(.\)/$\1 $\2/' > d2.rule
+$ hashcat --stdout -a 3 '?d?d' | sed 's/\(.\)\(.\)/$\1 $\2/' > d2.rule
+$ sed 's/./$& /g; s/ $//' ends.txt > ends.rule
+$ hashcat -m 0 -a 0 hashes.txt words.dic -r case.rule -r d2.rule -r ends.rule
+@@ ahct.2:2667 $ john --format=raw-md5 --wordlist=words.dic --mask='?w?d?d' hashes.txt
+$ john --format=raw-md5 --wordlist=words.dic --mask='?w?d?d' hashes.txt
+$ john --format=raw-md5 --wordlist=words.dic --mask='?d?d?w' hashes.txt
+$ john --format=raw-md5 --wordlist=words.dic --rules=':[:c]' --mask='?w?d?d' hashes.txt
+@@ ahct.2:2682 $ john --format=raw-md5 --wordlist=words.dic --rules=Ends hashes.txt
+[List.Rules:Ends]
+c Az"[0-9][0-9]!"
+c Az"[0-9][0-9]!!"
+c Az"[0-9][0-9]#1"
+c Az"[0-9][0-9]?"
+c Az"[0-9][0-9]@work"
+
+$ john --format=raw-md5 --wordlist=words.dic --rules=Ends hashes.txt

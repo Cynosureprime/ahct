@@ -1,0 +1,185 @@
+# figures of chapter 9, written by mkfigs from the book; do not edit
+@@ ahct.3:954 $ cat site*/*.sha512crypt > unix.txt
+$ cat site*/*.sha512crypt > unix.txt
+$ printf 'Siemens#2024\n' > one.txt
+$ mdxfind -m e513 -F unix.txt one.txt | wc -l
+7
+@@ ahct.3:974 $ ./make-reuse.sh
+$ ./make-reuse.sh
+$ cut -d: -f2- found.txt > sol.txt
+$ rling sol.txt words.txt 2>/dev/null
+$ wc -l < words.txt
+786
+@@ ahct.3:1000 $ cut -d: -f1 found.txt > h
+$ cut -d: -f1 found.txt > h
+$ cut -d: -f2- found.txt | rehex -u > p
+$ LC_ALL=C paste -d: h p | LC_ALL=C grep -E '^.{32}:[0-9a-f]{32}(.{3}|.{30})$' > nest.txt
+$ awk '{print length - 65}' nest.txt | sort -n | uniq -c
+ 150 3
+  50 30
+$ head -1 nest.txt
+1af6da9d971a0c9e474216b586258016:0ff49be15b1121192f507bd827187c252]U
+@@ ahct.3:1022 $ awk '{print substr($0, 34, 32)}' nest.txt > inner.txt
+$ awk '{print substr($0, 34, 32)}' nest.txt > inner.txt
+$ mdxfind -m e1 -f inner.txt words.txt | tee in.1 | wc -l
+92
+$ mdxfind -m e1 -f inner.txt words.dic | tee in.2 | wc -l
+80
+$ mdxfind -m e1 -f inner.txt -n '?d?{1,4}' words.dic | tee in.3 | wc -l
+120
+$ cat in.* | cut -d: -f2- > pw.txt
+@@ ahct.3:1041 $ awk '{print substr($0, 1, 32) ":" substr($0, 66)}' nest.txt > forum.txt
+$ awk '{print substr($0, 1, 32) ":" substr($0, 66)}' nest.txt > forum.txt
+$ mdxfind -m e31 -F forum.txt pw.txt | mdsplit forum.txt
+...
+forum.txt had 200 hits
+$ head -1 forum.MD5SALT
+1af6da9d971a0c9e474216b586258016:2]U:starfire82
+@@ ahct.3:1056 $ cut -d: -f2- nest.txt | rehex > nest.p
+$ cut -d: -f2- nest.txt | rehex > nest.p
+$ rling words.txt w.txt nest.p 2>/dev/null
+$ cat w.txt pw.txt > w2.txt
+$ rling w2.txt words.txt 2>/dev/null
+$ wc -l < words.txt
+694
+@@ ahct.3:1071 $ grep -m1 HEX found.txt
+$ grep -m1 HEX found.txt
+fe906ab595c66e98fb45b0cb323792df:$HEX[73636f747469653538333932305157457177655f2b29285f2b...]
+@@ ahct.3:1081 $ rehex -u words.txt | awk 'length > 40 {print substr($0, length - 15)}' | sort | uniq -c | sort -rn | head -1
+$ rehex -u words.txt | awk 'length > 40 {print substr($0, length - 15)}' | sort | uniq -c | sort -rn | head -1
+ 200 jhgf;3w8475tyhgb
+$ rehex -u words.txt | awk 'substr($0, length - 15) == "jhgf;3w8475tyhgb" {
+>     if (s == "") s = $0; else while (substr($0, length - length(s) + 1) != s) s = substr(s, 2) }
+>   END {print s}' > salt.txt
+$ cat salt.txt
+583920QWEqwe_+)(_+)(*-581920x;vbn;zxcvbnqwE:RTYUi58392kjhgf;3w8475tyhgb
+@@ ahct.3:1103 $ rehex -u words.txt | awk -v s="$(cat salt.txt)" 'BEGIN {n = length(s)}
+$ rehex -u words.txt | awk -v s="$(cat salt.txt)" 'BEGIN {n = length(s)}
+>   length > n && substr($0, length - n + 1) == s {print substr($0, 1, length - n); next} {print}' |
+>   rehex > true.txt
+$ mdxfind -m e373 -s salt.txt -f site.txt true.txt | mdsplit site.txt
+...
+site.txt had 203 hits
+$ head -1 site.MD5PASSSALTx01
+2b055f47f024a21e46c145a134dca027:583920QWEqwe_+)(_+)(*-581920x;vbn;zxcvbnqwE:RTYUi58392kjhgf;3w8475tyhgb:dragonball
+@@ ahct.3:1124 $ mkdir wc
+$ mkdir wc
+$ rehex -u true.txt | wlclass wc/true
+wc/true: 694 line(s), 5756 byte(s) in, 0 carried $HEX[]
+  empty                       0    0.00%
+  ascii                     680   97.98%
+  utf8                        0    0.00%
+  cp-undetermined            14    2.02%
+  nonutf8                     0    0.00%
+  hexception                  0    0.00%
+$ hx 'convert(pass, "cp1251", "utf8")' < wc/true.cp-undetermined | head -6
+сергей
+москва2007
+цветок
+гроза
+окно
+кофе2006
+@@ ahct.3:1151 $ tr "qwertyuiop[]asdfghjkl;'zxcvbnm,." 'йцукенгшщзхъфывапролджэячсмитьбю' < wc/true.ascii |
+$ tr "qwertyuiop[]asdfghjkl;'zxcvbnm,." 'йцукенгшщзхъфывапролджэячсмитьбю' < wc/true.ascii |
+>   grep -x -F -f ru.txt | head -6
+машина
+андрей
+кино
+роза
+хлеб
+дорога
+@@ ahct.3:1170 $ hx 'convert(pass, "utf8", "cp1251")' < ru.txt > ru.1251
+$ hx 'convert(pass, "utf8", "cp1251")' < ru.txt > ru.1251
+$ tr 'йцукенгшщзхъфывапролджэячсмитьбю' "qwertyuiop[]asdfghjkl;'zxcvbnm,." < ru.txt > ru.lat
+$ mdxfind -m e373 -s salt.txt -f site.txt words.dic | mdsplit site.txt
+$ mdxfind -m e373 -s salt.txt -f site.txt -n '?d?{1,4}' words.dic | mdsplit site.txt
+$ mdxfind -m e373 -s salt.txt -f site.txt -n '?d?{0,4}' ru.1251 | mdsplit site.txt
+$ mdxfind -m e373 -s salt.txt -f site.txt ru.lat | mdsplit site.txt
+$ mdxfind -m e373 -s salt.txt -f site.txt '?d?{4,8}' | mdsplit site.txt
+@@ ahct.3:1193 $ cut -c1-32 forum.MD5SALT site.MD5PASSSALTx01 > fixed.txt
+$ cut -c1-32 forum.MD5SALT site.MD5PASSSALTx01 > fixed.txt
+$ grep -v -F -f fixed.txt found.txt > found.new
+$ wc -l < found.new
+390
+@@ ahct.3:1217 $ ./make-newtype.sh
+$ ./make-newtype.sh
+$ wc -l nt.found nt.txt md5.found md5.txt
+     300 nt.found
+     450 nt.txt
+     240 md5.found
+     300 md5.txt
+    1290 total
+@@ ahct.3:1238 $ cut -d: -f2- nt.found > nt.sol
+$ cut -d: -f2- nt.found > nt.sol
+$ hx 'frombase64(pass)' < nt.sol | LC_ALL=C grep -E '^[A-Za-z0-9+/=]+$' |
+>   awk 'length % 4 == 0' > odd.txt
+$ wc -l < odd.txt
+60
+$ head -3 odd.txt
+yIjbpVWb0VGb
+==wcyFGbs9GZ
+==QZjFmc
+$ grep -c '^=' odd.txt
+36
+@@ ahct.3:1259 $ hx 'frombase64(rev(pass))' < odd.txt > dec.txt
+$ hx 'frombase64(rev(pass))' < odd.txt > dec.txt
+$ head -3 dec.txt
+letmein22
+dollars
+race
+$ grep -x -F -f words.dic dec.txt | wc -l
+60
+@@ ahct.3:1277 $ hx -p password 'md4(utf16le(base64(rev(base64(pass)))))'
+$ hx -p password 'md4(utf16le(base64(rev(base64(pass)))))'
+df8fe7570222328782fe27a0e1d4a045
+@@ ahct.3:1290 $ export MDXFIND_CACHE=$PWD/mdxfind.db
+$ export MDXFIND_CACHE=$PWD/mdxfind.db
+$ head -5 userdef.txt
+# NTLM of base64(rev(base64(pass)))
+# Test vector: df8fe7570222328782fe27a0e1d4a045 : password
+[NTLMB64REVB64]
+id = 101
+hx = md4(utf16le(base64(rev(base64(pass)))))
+$ mdxfind -Y 2>&1 | grep 'loaded USER_NTLM'
+userdef: loaded USER_NTLMB64REVB64 (-m u101, op 1088, 32-char digest): md4(utf16le(base64(rev(base64(pass)))))
+$ mdxfind -m u101 -f nt.txt words.dic | tee nt.1 | wc -l
+150
+@@ ahct.3:1312 $ mdxfind -m e789 -f nt.txt words.dic | tee nt.2 | wc -l
+$ mdxfind -m e789 -f nt.txt words.dic | tee nt.2 | wc -l
+150
+$ head -1 nt.2
+MD4UTF16revBASE64xx01 884291a3b5c3661c4b2cfb6ba361eb39:1:monika
+@@ ahct.3:1328 $ cat nt.1 nt.2 | cut -d' ' -f2 | hashpipe | cut -d' ' -f1 | sort | uniq -c
+$ cat nt.1 nt.2 | cut -d' ' -f2 | hashpipe | cut -d' ' -f1 | sort | uniq -c
+ 150 MD4UTF16revBASE64xx01
+ 150 USER_NTLMB64REVB64x01
+@@ ahct.3:1342 $ grep -m1 HEX md5.found
+$ grep -m1 HEX md5.found
+4d54526bbb41ac4ae5791d7a4605e6ce:$HEX[45373043344446313045463039383342394338433331424430364232413243330d0a]
+$ grep -o '\$HEX\[.*0d0a\]' md5.found | sed 's/0d0a]$/]/' | rehex -u > inner.txt
+$ head -2 inner.txt
+E70C4DF10EF0983B9C8C31BD06B2A2C3
+E33789A765DBE1643C05584128185539
+$ mdxfind -m e1 -f inner.txt words.dic | tee md5.1 | wc -l
+40
+@@ ahct.3:1361 $ hx -p bottle 'md5(md5_uc(pass) . fromhex("0d0a"))'
+$ hx -p bottle 'md5(md5_uc(pass) . fromhex("0d0a"))'
+2beb724d4ca30ff9e47f14c4a3e47e69
+$ grep -c ^2beb724d4ca30ff9e47f14c4a3e47e69: md5.found
+1
+@@ ahct.3:1374 $ tail -10 userdef.txt
+$ tail -10 userdef.txt
+# md5 of the uppercase md5 hex, then CR LF
+# Test vector: 2beb724d4ca30ff9e47f14c4a3e47e69 : bottle
+[MD5MD5UCCRLF]
+id = 102
+hx = md5(md5_uc(pass) . fromhex("0d0a"))
+
+# md5 of the uppercase md5 hex, then LF
+[MD5MD5UCLF]
+id = 103
+hx = md5(md5_uc(pass) . fromhex("0a"))
+$ mdxfind -m u102 -f md5.txt words.dic | wc -l
+150
+$ mdxfind -m u103 -f md5.txt words.dic | wc -l
+100

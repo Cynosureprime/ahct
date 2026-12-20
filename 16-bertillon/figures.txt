@@ -1,0 +1,46 @@
+# figures of chapter 16, written by mkfigs from the book; do not edit
+@@ ahct.7:1953 Reducing an unknown list
+$ bertillon salted.txt
+bertillon: salted.txt -- 1000 lines, 1000 sampled, 1 different form
+
+bertillon: 66 types to try (32-char hex + salt, easy tier).
+	       widen: --tier medium +13, --truncation +537.  1003 not tried, -v for why.
+hash:salt	e31,e183,e187,e209,e210,e224,e260,e261,e263,e282,e283,e286,e347,...
+@@ ahct.7:1987 Several types verifying one pair
+$ bertillon < collision.txt
+VERIFIED	e8	SHA1	x01
+VERIFIED	e21	AICH	x01
+VERIFIED	e732	SHA1UTF7	x01
+
+bertillon: SOLVED as hash:plaintext -- 3 type(s) verified of 861 tried.
+  3 types produce identical hash results for this input.
+@@ ahct.7:2012 Verifying pairs with --gate
+$ bertillon --gate gate.txt
+bertillon gate: 5 line(s), 1 carrying a work factor
+bertillon gate: worst is bcrypt cost 12, est 0.17 s -> -L 10
+bertillon gate: if hashpipe now reports that no registered type
+bertillon gate: handled a format, the cost limit is not the reason.
+MD5SALT df9e335fc1cdd7c5c38824a15b1e0acd:ox5:000015
+BCRYPT $2a$12$3xrp7EKdP0ggzfNg32UA2.nZjaC84YvQbcNBvT6/lC04oOimp8rSm:!!!!!!!!!
+5f4dcc3b5aa765d61d8327deb882cf99:passwrd
+770c27475a73aacaf7463c5f315cccba401a3541:monkey
+8015accbcbb7c37ceb498e2205fcf019:x7Q:password
+@@ ahct.7:2044 The forms in a file, with -f
+$ bertillon -f mixed.txt 2>/dev/null
+	  220  digest|cipher? 16 bytes: digest length AND 16-byte block multiple
+	                      -- arithmetic cannot separate them
+	  100  digest         20 bytes, a digest length
+	   50  delimited      2 field(s), first 32 chars, sep ':'
+	    5  not-hash       odd hex length 31 -- truncated or mis-copied
+@@ ahct.7:2078 A whole-list reading, with -p
+$ bertillon -p sitewide.txt
+sitewide.txt -- 100 lines
+...
+  SALT REUSE
+    records         : 100 (those whose salt is the usual 23 bytes)
+    distinct salts  : 1
+    most common     : 100 record(s), 100.0000%
+      xKq7%$tR_2026_siteWide!
+    -> ONE SALT FOR THE WHOLE SITE. Every record shares it, so the
+       boundary between salt and password is known, and that single
+...

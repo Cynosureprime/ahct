@@ -1,0 +1,186 @@
+# figures of chapter 19, written by mkfigs from the book; do not edit
+@@ ahct.7:2781 Rules from a program, through procrule, into mdxfind
+$ cat gen.sh
+#!/bin/sh
+for s in '!' '@' '#' '$' '%' '&' '*' '?' '.' '-'; do
+  for a in 0 1 2 3 4 5 6 7 8 9; do
+    for b in 0 1 2 3 4 5 6 7 8 9; do
+      echo "c \$$a \$$b \$$s"
+    done
+  done
+done
+$ ./gen.sh | head -2
+c $0 $0 $!
+c $0 $1 $!
+$ ./gen.sh | procrule -r stdin words.dic 2>/dev/null |
+    mdxfind -m e1 -f t1.txt stdin 2>/dev/null
+MD5x01 e483f05d9cf0dc2a943a883c9dd3e479:Password12!
+MD5x01 3a2aa809002463bc8728fec3b5f2edf3:Frodo199?
+MD5x01 93be5dfab6dd194f8d384d319b5f408d:Monika88@
+MD5x01 c7b87642b8c25fd7715ad40e9aa4c25a:Method07#
+MD5x01 0e7bbadec89cb8c33e61e69cb97d8491:Henti42.
+MD5x01 72aeaaafd8ea6470cd32e29c69ea802c:Bignuts00-
+@@ ahct.7:2840 Candidates in $HEX[] and as bytes
+$ cat a.rule
+$1
+$ printf 'pass:word\nkişi\n' > hx.txt
+$ procrule -q -r a.rule hx.txt 2>/dev/null
+$HEX[706173733a776f726431]
+$HEX[6b69c59f6931]
+$ procrule -q -x -r a.rule hx.txt 2>/dev/null
+pass:word1
+kişi1
+@@ ahct.7:2859 Rules on the local part of an address
+$ cat em.txt
+alice@example.com
+bob.smith@example.org
+monkey
+$ echo 'c $1' > e.rule
+$ procrule -q -E -r e.rule em.txt 2>/dev/null
+Alice1@example.com
+Bob.smith1@example.org
+Monkey1
+@@ ahct.7:2894 Measuring rules against solved passwords
+$ cat m.rule
+c
+u
+$1
+c $1
+$1 $2 $3
+r
+so0
+T0
+$ cat solved.txt
+Monkey
+MONIKA
+monkey1
+Password1
+turtle123
+kişi1
+Dragon
+$ { cat words.dic; echo kişi; } > words.txt
+$ procrule -q -r m.rule -m solved.txt -s stats.txt -l hits.txt words.txt 2>/dev/null
+MONIKA
+$HEX[6b69c59f6931]
+Password1
+$ cat stats.txt
+#Matching rules for all matched words
+1	$1	non-ascii
+1	c $1
+1	u
+$ cat hits.txt
+monika:u:MONIKA
+$HEX[6b69c59f69]:$1:$HEX[6b69c59f6931]
+password:c $1:Password1
+@@ ahct.7:2951 One line for each word and rule
+$ cat au.txt
+monkey
+a
+sunshine
+$ cat au.rule
+l
+]
+<7 $1
+c
+$ procrule -q -A -t 1 -r au.rule au.txt 2>/dev/null
+:SAME
+:SAME
+:SAME
+monke
+:EMPTY
+sunshin
+monkey1
+a1
+:REJECT
+Monkey
+A
+Sunshine
+@@ ahct.7:3003 Upper case over bytes, over characters, and in Turkish
+$ cat tr.txt
+kişi
+çiçek
+monkey
+$ echo u > u.rule
+$ procrule -q -x -r u.rule tr.txt 2>/dev/null
+KIşI
+çIçEK
+MONKEY
+$ procrule -q -x -8 -r u.rule tr.txt 2>/dev/null
+KIŞI
+KİŞİ
+ÇIÇEK
+ÇİÇEK
+MONKEY
+$ procrule -q -x -L tr -r u.rule tr.txt 2>/dev/null
+KİŞİ
+ÇİÇEK
+MONKEY
+@@ ahct.7:3067 Discovering the rules that made a list
+$ wc -l < targets.txt
+     364
+$ procrule -q -G targets.txt -D 2 -C no-shrink -o found.rule -s stats.txt \
+    -l found.log base.txt 2>/dev/null
+$ wc -l < found.rule
+    1077
+$ head -9 stats.txt
+#Matching rules for all matched words
+67	^? o01
+67	^1
+67	$2 $0 $2 $6
+67	$1 }
+67	i01
+67	^U sU1
+65	^z sz1
+65	u
+$ grep -c ':Monika1$' found.log
+376
+$ grep ':Monika1$' found.log | head -3
+monika:e} i61:Monika1
+monika:$1 o0M:Monika1
+monika:$1 el:Monika1
+@@ ahct.7:3111 Rules that shorten a word, with and without -C no-shrink
+$ procrule -q -G t2.txt -D 1 -o x.rule -s stdout b2.txt 2>/dev/null
+#Matching rules for all matched words
+1	x08
+1	@1
+1	D8
+1	O81
+1	]
+1	t	non-ascii
+1	u	non-ascii
+1	'8
+$ procrule -q -G t2.txt -D 1 -C no-shrink -o x.rule -s stdout b2.txt 2>/dev/null
+#Matching rules for all matched words
+1	t	non-ascii
+1	u	non-ascii
+@@ ahct.7:3141 The discovery catalog, by class
+$ procrule -Z 2>/dev/null | awk -F'\t' '{print $2}' | sort | uniq -c
+3755 affix
+ 136 case
+5766 leet
+1301 order
+3602 other
+2760 shrink
+@@ ahct.7:3160 Two rules refused, and one run
+$ cat bad.rule
+T!
+W$Z
+$1
+$ procrule -q -r bad.rule b2.txt 2>err.txt
+$HEX[6b69c59f6931]
+sunshine11
+$ sed -n '/^Starting/,/^Total/p' err.txt
+Starting processing rule file: bad.rule
+Invalid position ! for T
+Invalid position ! in rules
+Invalid rule line. Ignored.: T!
+  Rule: W$Z
+        ^
+  Error: Unknown rule command 'W'
+Invalid rule line. Ignored.: W$Z
+Total runtime 0.0038 seconds
+@@ ahct.7:3193 The time of each rule on each word
+$ procrule -q -B 100 -r b.rule words.dic 2>&1 >/dev/null | grep ' ns for' | head -3
+135.8986 ns for len 8, "password" rule: c
+90.5991 ns for len 7, "bignuts" rule: c
+200.2716 ns for len 5, "supra" rule: c

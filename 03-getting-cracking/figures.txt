@@ -1,0 +1,357 @@
+# figures of chapter 3, written by mkfigs from the book; do not edit
+@@ ahct.1:1124 Simple md5 attack using the word password
+$ mdxfind <list1.txt password >/tmp/list1.res
+SSSE3 hex conversion enabled
+Working on hash types: MD5
+Reading hash list from stdin...
+<STDIN>: 1000 hashes, 0 salts, 0 users loaded
+[T+  0.035s] Took 0.01 seconds to read hashes
+[T+  0.035s] Compact hash table: growing from 0 to 2048 slots
+[T+  0.036s] Compact table: 1000 entries, 2048 slots (48.8% load), 0 overflow, 0.00s build
+[T+  0.036s] Searching through 1,000 unique hex hashes from <STDIN>
+[T+  0.037s] Maximum hash chain depth is 1
+[T+  0.037s] Minimum hash length is 32 characters
+[T+  0.037s] Using 16 cores
+Wordlist ETA: automatic (MDXFIND_CACHE set)
+
+Done - 2 threads caught
+1 lines processed in 0 seconds
+1.00 lines per second
+0.06 seconds hashing, 1 total hash calculations
+15.56 hashes per second (approx)
+1 total files
+1 MD5x01 hashes found
+1 Total hashes found
+
+$ cat /tmp/list1.res
+MD5x01 5f4dcc3b5aa765d61d8327deb882cf99:password
+@@ ahct.1:1164 Using mdxfind with mdsplit to remove solved hashes
+$ mdxfind -F list1.txt words.dic | mdsplit list1.txt
+SSSE3 hex conversion enabled
+list1.txt: 1000 hashes, 0 salts, 0 users loaded
+Working on hash types: MD5 
+[T+  0.027s] Took 0.00 seconds to read hashes
+[T+  0.027s] Compact hash table: growing from 0 to 2048 slots
+[T+  0.027s] Compact table: 1000 entries, 2048 slots (48.8% load), 0 overflow, 0.00s build
+[T+  0.028s] Searching through 1,000 unique hex hashes from previously named files
+[T+  0.028s] Maximum hash chain depth is 1
+[T+  0.028s] Minimum hash length is 32 characters
+[T+  0.028s] Using 16 cores
+Wordlist ETA: automatic (MDXFIND_CACHE set)
+[T+  0.030s] Line count: 1 cached, 0 counted, 1000 total lines in 0.00s
+
+Done - 2 threads caught
+1,000 lines processed in 0 seconds
+1000.00 lines per second
+0.02 seconds hashing, 1,000 total hash calculations
+55.14K hashes per second (approx)
+1 total files
+1,000 MD5x01 hashes found
+1,000 Total hashes found
+Compact table: 1,000 hex entries in 2048 slots
+1,000 result lines processed, 1 type found
+MD5x01 
+list1.txt had 1000 hits
+
+Total 1,000 hashes found
+$  wc -l list1.*
+    1000 list1.MD5x01
+       0 list1.txt
+    1000 total
+@@ ahct.1:1232 Using mdindex to help identify algorithms
+$ mdindex -d ~/.mdindex/ident <unknown.txt
+MD5MD5PASSx01 d3f6f4e60cc713458c77961fdebf10a7:password
+MD5SHA1x01 1619d7adc23f4f633f11014d2f22b7d8:password
+MD5SHA1MD5x01 d721003a44dc2b0b3eb89dae817813b9:password
+MD5PASSMD5x01 17ed5828ed832c5738a923d600a070c0:password
+MD5BASE64x01 0b8b946432f1ac91f0b07bd5f8df6587:password
+MD5revMD5x01 0e06003fe893da3406a92a997635d711:password
+MD5HEXSALTx01 404d9ab6d3fd3c3ff1e8bf19fc44e18a:8f:startrek
+MD5HEXSALTx01 fab7f9f9eaa3bf492d3ab59967608fb8:6f:test123
+SHA1x02 030a2bf1da0091013a96770fd3a25478aab7caaf:mitchell
+AICHx02 030a2bf1da0091013a96770fd3a25478aab7caaf:mitchell
+MD5x02 07791d7828f24c23df3a345d82b011f7:zxcvbn
+MD5-4xMD5x02 a96a72ee2f40cbf69f8d7c8072d306d5:hammer
+MD5SHA1x01 61d401d87241eb2f65d7d46f6d64c2db:1234567
+MD5SHA1x01 93cf5f996544b9eba62b1f464c845bea:snowman
+GOSTx01 0e8cd409a23c2e7ad1c5b22b101dfa16720550dc547921c7a099b75c7f405fd4:admin
+GOSTx01 8a19de2e756035a3ece48cd01260b89ec36a510d9e18066e64ffc4d379c6e457:1234
+MD5GOSTx01 db88d09633ccc827bd4b699236337296:123456
+@@ ahct.1:1290 Using bertillon to identify algorithms with known plaintext
+$ echo '5e2d98a88397831d337e1902de92fdb2f7c10fb78ded584ff859706b71cd493f:a9:password' | bertillon
+VERIFIED	e186	GOSTHEXSALT	x03
+
+bertillon: SOLVED -- 1 type(s) verified of 530 tried. No candidate set.
+@@ ahct.1:1314 Using bertillon to examine hashes without plaintext
+$ echo '5e2d98a88397831d337e1902de92fdb2f7c10fb78ded584ff859706b71cd493f' | bertillon
+e10,e15,e23,e36,e50,e51,e53,e57,e69,e73,e77,e85,e89,e93,e96,e98,e100,e104,e112,e150,e151,e152,e153,e154,
+e155,e164,e165,e251,e805,e988,e1002,e1062
+
+bertillon: 32 types to try (64-char hex, easy tier).
+           widen: --tier medium +19, --tier hard +3, --truncation +89.  1037 not tried, -v for why.
+
+$ echo '5e2d98a88397831d337e1902de92fdb2f7c10fb78ded584ff859706b71cd493f:a9' | bertillon
+hash:salt	e185,e382,e406,e412,e413,e447,e806,e807,e825,e826,e828,e1008,e1054
+
+bertillon: 13 types to try (64-char hex + salt, easy tier).
+           widen: --tier medium +12, --truncation +89.  1056 not tried, -v for why.
+@@ ahct.1:1389 A long overflow chain exposing structure in the high-order bytes
+$ mdxfind -z -f 50m.txt words
+...
+[T+  1.688s] Maximum hash chain depth is 2
+Chain exploration (overflow entries)
+3721416c5f26be00effe7d610c30d608 chain      1,len=16
+3721416c5f26be00effe7d610c30d611 chain      2,len=16
+3721416c5f26be00effe7d610c30d614 chain      3,len=16
+...
+3721416c5f26be00effe7d610c30d699 chain     69,len=16
+@@ ahct.1:1540 $ mdxfind -F eharmony.txt ../10kpass.txt | mdsplit *.txt
+$ mdxfind -F eharmony.txt ../10kpass.txt | mdsplit *.txt
+...
+eharmony.txt: 1516834 hashes, 0 salts, 0 users loaded
+...
+Done - 2 threads caught
+10,001 lines processed in 1 seconds
+10001.00 lines per second
+0.03 seconds hashing, 10,001 total hash calculations
+313.27K hashes per second (approx)
+1 total files
+1 MD5x01 hashes found
+1 Total hashes found
+1 result lines processed, 1 type found
+@@ ahct.1:1562 $ mdxfind -r ../rules/best64.rule -F eharmony.txt ../10kpass.txt | mdsplit *.txt
+$ mdxfind -r ../rules/best64.rule -F eharmony.txt ../10kpass.txt | mdsplit *.txt
+...
+10001.00 lines per second
+0.17 seconds hashing, 752,436 total hash calculations
+4.34M hashes per second (approx)
+1 total files
+21 MD5x01 hashes found
+21 Total hashes found
+21 result lines processed, 1 type found
+@@ ahct.1:1581 $ mdxfind -r u.rule -F eharmony.txt ../isp*
+$ mdxfind -r u.rule -F eharmony.txt ../isp*
+...
+22,242,328 lines processed in 3 seconds
+42,582,587 total rule-generated passwords tested
+7414109.33 lines per second
+2.97 seconds hashing, 42,582,587 total hash calculations
+14.35M hashes per second (approx)
+16 total files
+50,341 MD5x01 hashes found
+50,341 Total hashes found
+50,341 result lines processed, 1 type found
+@@ ahct.1:1616 $ mdxfind -M 2611 -F hon.txt ../10kpass.txt | mdsplit hon.txt
+$ mdxfind -M 2611 -F hon.txt ../10kpass.txt | mdsplit hon.txt
+...
+10,001 lines processed in 95 seconds
+93.26 lines per second
+95.58 seconds hashing, 8,008,128,720 total hash calculations
+83.78M hashes per second (approx)
+1 total files
+649,172 MD5SALTx01 hashes found
+649,172 Total hashes found
+@@ ahct.1:1642 $ awk 'length <36 {print;}' hon.txt | mdxfind -e 0 -m 2611 -f hon.txt solved.words >t2.res
+$ awk 'length <36 {print;}' hon.txt | mdxfind -e 0 -m 2611 -f hon.txt solved.words >t2.res
+...
+[T+  0.813s] Searching through 106 unique hex hashes from /tmp/t2.txt
+...
+2,554,837 lines processed in 1288 seconds
+1983.57 lines per second
+1287.70 seconds hashing, 2,309,194,532,124 total hash calculations
+1.79G hashes per second (approx)
+1 total files
+87 MD5SALTx01 hashes found
+87 Total hashes found
+
+$ getpass < t2.res | mdxfind -e 0 -m 2611 -f hon.txt stdin | mdsplit *.txt
+...
+87 lines processed in 3 seconds
+28.33 lines per second
+1.73 seconds hashing, 76,827,420 total hash calculations
+44.53M hashes per second (approx)
+1 total files
+40,790 MD5SALTx01 hashes found
+40,790 Total hashes found
+@@ ahct.1:1715 Using a pipeline to solve for md5(md5(pass).salt) hashes
+$ getpass <v | rehex -u | cut -c 1-32 | mdindex | getpass | mdxfind -f trackmill.txt -m e31 stdin >v1.res
+
+SSSE3 hex conversion enabled
+Reading hash list from trackmill.txt...
+Working on hash types: MD5SALT 
+Generated 903952 salts
+Added to MD5SALT salts
+trackmill.txt: 485996 hashes, 0 salts, 0 users loaded
+[T+  0.111s] Took 0.09 seconds to read hashes
+[T+  0.111s] Compact hash table: growing from 0 to 1048576 slots
+[T+  0.121s] Compact table: 430249 entries, 1048576 slots (41.0% load), 19 overflow, 0.01s build
+[T+  0.121s] Searching through 430,249 unique hex hashes from trackmill.txt
+Preparing salts for MD5SALT: 903852 done                    
+There were 55,747 duplicate hashes on input
+[T+  0.161s] Maximum hash chain depth is 2
+[T+  0.161s] Minimum hash length is 32 characters
+[T+  0.161s] Using 16 cores
+Wordlist ETA: automatic (MDXFIND_CACHE set)
+1,952 hits for 1,952 of 1,953 hashes, lookup time 5.638s, 0.002887s per hash (346.40 lookups/sec)
+[T+ 15.193s] Working on stdin, w=496, line 947, 63.13 lines/s (48.5%), 56.94Mh/s, Found=12694, ETA 16s
+
+Done - 17 threads caught
+1,952 lines processed in 26 seconds
+75.08 lines per second
+25.33 seconds hashing, 1,764,319,104 total hash calculations
+69.66M hashes per second (approx)
+1 total files
+16,392 MD5SALTx01 hashes found
+16,392 Total hashes found
+@@ ahct.1:1833 $ find ~/src/hashes -name "*.MD5SALT" -print | xargs cat |
+$ find ~/src/hashes -name "*.MD5SALT" -print | xargs cat |
+    hashpipe -m 2611 |
+    gsplit -l 100000 --filter 'mdsplit trackmill.txt'
+
+...
+5,909,450 result lines processed, 1 types found
+...
+
+Total 242268 hashes found
+@@ ahct.1:1873 $ cat parse.pl
+$ cat parse.pl
+open (L1,">list1.txt") || die "can't create list1:$!\n";
+open (L2,">list2.txt") || die "can't create list2:$!\n";
+while (<>) {
+    if (/^(\d+):.*:0x([0-9A-F]{40}):0x([0-9A-F]{40})/ || /^(\d+):.*:0x([0-9A-F]{40})/ ) {
+       print L1 "$2\n";
+       print L2 "$3:$1\n" if (length($3) > 10);
+    }
+}
+close(L1);close(L2);
+
+$ perl parse.pl myspace.orig
+@@ ahct.1:1893 $ rling list1.txt list1.txt
+$ rling list1.txt list1.txt
+Reading "list1.txt"...100%   14719248214 bytes total in 4.9948 seconds
+Counting lines...Found 359006054 lines in 1.4157 seconds
+Optimal HashPrime is 805306457
+Estimated memory required: 27,055,530,126 (25.20Gbytes)
+Processing input list... 116825290 unique (242180764 duplicate lines) in 19.1777 seconds
+Occupancy is 108748354/805306457 13.5040%, Maxdepth=5
+
+0 total lines removed in 0.0000 seconds
+Writing to "list1.txt"
+
+Wrote 116,825,290 lines in 22.5006 seconds
+Total runtime 48.0890 seconds
+@@ ahct.1:1946 $ cat solve.pl
+$ cat solve.pl
+open (IN,"<list1.SHA1x01") || die "can't find solved passwords:$!";
+while (<IN>) {
+    if (/([0-9a-f]{40}):(.*)$/) {
+       $h{$1} = $2;
+    }
+}
+close(IN);
+while (<>) {
+    if (/^(\d+):.*:0x([0-9A-F]{40}):0x([0-9A-F]{40})/) {
+       $v = lc($2); 
+       print "$3:$1:$h{$v}\n" if (exists($h{$v}));
+    }
+}
+
+$ perl solve.pl myspace.orig | hashpipe -m 120 >l2.res 2>l2.bad
+@@ ahct.1:2077 $ cat corr.pl
+$ cat corr.pl
+#!/usr/bin/perl
+# corr.pl -- emit userid:hash1:hash2:hash1-password for every list2.txt record.
+# hash1 = sha1(ulower(utrunc(pass,10))) (col 3), hash2 = sha1(userid . pass) (col 4).
+# Output unsorted; hash1 lowercased to match list1.SHA1x01, hash2 kept as published.
+# Password is empty when hash1 is not in list1.SHA1x01.
+# usage: perl corr.pl > corr.txt ; counts go to stderr.
+use strict;
+my (%want, %pw, @rec);
+
+open(L2, "<list2.txt") || die "list2.txt: $!\n";
+while (<L2>) { chomp; $want{$_} = 1; }
+close(L2);
+my $nwant = scalar(keys %want);
+print STDERR "list2 records loaded: $nwant\n";
+
+# Same match as parse.pl's two-hash branch.
+open(O, "<myspace.orig") || die "myspace.orig: $!\n";
+my $lines = 0;
+while (<O>) {
+    $lines++;
+    next unless /^(\d+):.*:0x([0-9A-F]{40}):0x([0-9A-F]{40})/;
+    my $k = "$3:$1";
+    next unless delete $want{$k};
+    my $h1 = lc($2);
+    push @rec, "$1:$h1:$3";
+    $pw{$h1} = '';
+}
+close(O);
+print STDERR "orig lines read: $lines\nmatched: ", scalar(@rec),
+    "\nlist2 records NOT found in orig: ", scalar(keys %want), "\n";
+undef %want;
+print STDERR "distinct hash1: ", scalar(keys %pw), "\n";
+
+open(S, "<list1.SHA1x01") || die "list1.SHA1x01: $!\n";
+my $solved = 0;
+while (<S>) {
+    chomp;
+    my $h = substr($_, 0, 40);
+    next unless exists $pw{$h};
+    $pw{$h} = substr($_, 41);
+    $solved++;
+}
+close(S);
+print STDERR "hash1 with a password: $solved\n";
+
+for (@rec) { my $h1 = (split /:/)[1]; print "$_:$pw{$h1}\n"; }
+@@ ahct.1:2135 $ grep 7093d5899fa80c28414219988cc8c89a7b476122 corr.txt | awk -F: '{print $3 ":" $1;}' >work1.txt
+$ grep 7093d5899fa80c28414219988cc8c89a7b476122 corr.txt | awk -F: '{print $3 ":" $1;}' >work1.txt
+@@ ahct.1:2144 $ head -1 work1.txt | mdxfind -M 120 -F stdin -r HashMob.1k.rule big-wordlist >work1.res
+$ head -1 work1.txt | mdxfind -M 120 -F stdin -r HashMob.1k.rule big-wordlist >work1.res
+@@ ahct.1:2177 $ grep 7093d5899fa80c28414219988cc8c89a7b476122 corr.txt | rling corr.txt corr.txt stdin
+$ grep 7093d5899fa80c28414219988cc8c89a7b476122 corr.txt | rling corr.txt corr.txt stdin
+Reading "corr.txt"...100%   2918124066 bytes total in 0.9982 seconds
+Counting lines...Found 28415545 lines in 0.1348 seconds
+Optimal HashPrime is 50331653
+Estimated memory required: 3,883,835,586 (3.62Gbytes)
+Processing input list... 28415545 unique (0 duplicate lines) in 0.7116 seconds
+Occupancy is 21711872/50331653 43.1376%, Maxdepth=7
+Removing records from "corr.txt" when found in other files ...
+Reading "stdin"... 158457 removed
+
+158,457 total lines removed in 40.6840 seconds
+Writing to "corr.txt"
+
+Wrote 28,257,088 lines in 1.2475 seconds
+@@ ahct.1:2261 $ reuse-load -k consumer alpha alpha.orig alpha.MD5x01
+$ reuse-load -k consumer alpha alpha.orig alpha.MD5x01
+alpha: 3000 records, 1748 solved (58.3%), 279 distinct plaintexts
+$ reuse-load -k consumer beta beta.orig beta.MD5SALT=2
+beta: 2000 records, 500 solved (25.0%), 195 distinct plaintexts
+$ reuse-load -k consumer gamma gamma.orig gamma.MD5x01
+gamma: 1500 records, 773 solved (51.5%), 189 distinct plaintexts
+$ reuse-load -k corporate delta delta.orig delta.SHA1x01
+delta: 1200 records, 912 solved (76.0%), 84 distinct plaintexts
+$ reuse-load -k corporate epsilon epsilon.orig epsilon.SHA1x01
+epsilon: 800 records, 499 solved (62.4%), 63 distinct plaintexts
+@@ ahct.1:2282 $ reuse-load gamma gamma.orig gamma.MD5x01 gamma.SHA1MD5x01
+$ reuse-load gamma gamma.orig gamma.MD5x01 gamma.SHA1MD5x01
+gamma: 1500 records, 1103 solved (73.5%), 300 distinct plaintexts
+$ reuse-load alpha alpha.orig alpha.MD5x01
+alpha: 3000 records, 2249 solved (75.0%), 337 distinct plaintexts
+$ reuse-load beta beta.orig beta.MD5SALT=2
+beta: 2000 records, 1400 solved (70.0%), 356 distinct plaintexts
+$ psql -At -f check.sql
+0
+0
+@@ ahct.1:2321 $ psql -At -v kind=corporate -f candidates.sql >corporate.txt
+$ psql -At -v kind=corporate -f candidates.sql >corporate.txt
+$ head -3 corporate.txt
+LockerroomZapata69%
+Greenbay313167$
+NineteenFishbone78!
+$ psql -At -v kind=consumer -f candidates.sql | awk 'length($0) <= 8' | wc -l
+470
+$ awk 'length($0) <= 8' corporate.txt | wc -l
+0

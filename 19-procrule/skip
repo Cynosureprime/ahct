@@ -1,0 +1,3 @@
+# figures not run by test.sh, with the reason
+Discovering the rules that made a list | the discovery search is random: the counts and the order differ a little from run to run
+The time of each rule on each word | benchmark times differ from run to run and machine to machine

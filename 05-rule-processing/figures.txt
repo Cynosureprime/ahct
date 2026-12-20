@@ -1,0 +1,257 @@
+# figures of chapter 5, written by mkfigs from the book; do not edit
+@@ ahct.2:867 $ printf 'Violin\nradio\nviolinist\npolio\n' > words.txt
+$ printf 'Violin\nradio\nviolinist\npolio\n' > words.txt
+$ echo '<8l/i/olsi1so0$=' > crack.rule
+$ procrule -q -r crack.rule words.txt
+v10l1n=
+rad10=
+p0l10=
+@@ ahct.2:962 $ printf 'c\nu\n' > case.rule
+$ printf 'c\nu\n' > case.rule
+$ printf '$1\n$2\n' > digit.rule
+$ echo pass > p.txt
+$ procrule -q -r case.rule -r digit.rule p.txt
+Pass
+PASS
+pass1
+pass2
+$ procrule -q -r case.rule -R digit.rule p.txt
+Pass1
+Pass2
+PASS1
+PASS2
+@@ ahct.2:1080 $ printf 'PassWord\nmonkey\nsunshine\n' > w.txt
+$ printf 'PassWord\nmonkey\nsunshine\n' > w.txt
+$ for r in l u c C t T0 r d; do echo "$r" > one.rule; echo "$r: $(procrule -q -r one.rule w.txt | tr '\n' ' ')"; done
+l: password
+u: PASSWORD MONKEY SUNSHINE
+c: Password Monkey Sunshine
+C: pASSWORD mONKEY sUNSHINE
+t: pASSwORD MONKEY SUNSHINE
+T0: passWord Monkey Sunshine
+r: droWssaP yeknom enihsnus
+d: PassWordPassWord monkeymonkey sunshinesunshine
+@@ ahct.2:1113 $ printf 'PassWord\nmonkey\nsunshine\n' > w.txt
+$ printf 'PassWord\nmonkey\nsunshine\n' > w.txt
+$1 $2 $3     (9)    PassWord123 monkey123 sunshine123
+T0 $!        (14)   passWord! Monkey! Sunshine!
+so0 sa@ ss$         P@$$W0rd m0nkey $un$hine
+$7 $3 D8 '9  (7)    PassWord3 monkey73 sunshine3
+Z2 $1 O12    (3)    PsWorddd1 mkeyyy1 sshineee1
+@@ ahct.2:1219 $ printf 'café\ncrème\nabc\n' > fr.txt
+$ printf 'café\ncrème\nabc\n' > fr.txt
+$ echo 'sèe sée' > fr.rule
+$ procrule -q -r fr.rule fr.txt
+$HEX[436166a8a9]
+$HEX[4372a8a86d65]
+Abc
+$ procrule -q -8 -r fr.rule fr.txt
+cafe
+creme
+Abc
+@@ ahct.2:1262 $ printf 'straße\nmünchen\nGrüße\n' > de.txt
+$ printf 'straße\nmünchen\nGrüße\n' > de.txt
+$ echo 's"ä" "ae" s"ö" "oe" s"ü" "ue" s"ß" "ss"' > de.rule
+$ procrule -q -r de.rule de.txt
+...
+Invalid rule line. Ignored.: s"ä" "ae" s"ö" "oe" s"ü" "ue" s"ß" "ss"
+$ procrule -q -8 -r de.rule de.txt
+strasse
+muenchen
+Gruesse
+@@ ahct.2:1285 $ printf 'MyPassWord123\nΚΩΔΙΚΟΣΑΒΓΔΕ\n' > w.txt
+$ printf 'MyPassWord123\nΚΩΔΙΚΟΣΑΒΓΔΕ\n' > w.txt
+$ echo "l 'A" > m.rule
+$ procrule -q -r m.rule w.txt
+mypassword
+$HEX[ce9acea9ce94ce99ce9a]
+$ procrule -q -8 -r m.rule w.txt
+mypassword
+$HEX[cebacf89ceb4ceb9cebacebfcf83ceb1ceb2ceb3]
+@@ ahct.2:1325 $ echo fred@example.com > one.txt
+$ echo fred@example.com > one.txt
+$ echo u > upper.rule
+$ mdxfind -m e1 -z -n '?d?d' one.txt | head -1
+MD5x01 5150672c46d35c037dad292381c10f40:fred@example.com00
+$ mdxfind -m e1 -z -E -n '?d?d' one.txt | head -1
+MD5x01 0b37519ab423a0a31e6346d4397b2e23:fred00@example.com
+$ mdxfind -m e1 -z -r upper.rule one.txt | tail -1
+MD5x01 8c72810c1cc839819c08c93e46c61cb3:FRED@EXAMPLE.COM
+$ mdxfind -m e1 -z -E -r upper.rule one.txt | tail -1
+MD5x01 c2dd5f6bef7c82d10d1789b03824bfe9:FRED@example.com
+@@ ahct.2:1358 $ emailprep -d gmail.com addresses.txt gmail.txt
+$ emailprep -d gmail.com addresses.txt gmail.txt
+emailprep: 400 read, 291 filtered by -d, 109 written
+  local len      lines        2^len sweep
+          4         10                160
+          5         10                320
+          6         35           2.24e+03
+          7         24           3.07e+03
+          8         29           7.42e+03
+          9          1                512
+  total sweep at full width: 1.37e+04 candidates
+$ mdxfind -m e1 -f hashes.txt -a gmail.txt | wc -l
+77
+@@ ahct.2:1390 $ cut -d@ -f1 addresses.txt > local.txt
+$ cut -d@ -f1 addresses.txt > local.txt
+$ cat domains.txt
+@example.com
+@example.net
+@example.org
+@gmail.com
+$ mdxfind -m e1 -f hashes.txt -k domains.txt local.txt | wc -l
+150
+@@ ahct.2:1422 $ { seq 1 12; printf '%02d\n' 1 2 3 4 5 6 7 8 9
+$ { seq 1 12; printf '%02d\n' 1 2 3 4 5 6 7 8 9
+    echo jan feb mar apr may jun jul aug sep oct nov dec | tr ' ' '\n' |
+      awk '{print; print toupper(substr($0,1,1)) substr($0,2); print toupper($0)}'
+  } > months.txt
+$ sed 's/./$& /g; s/ $//' months.txt > month.rule
+$ wc -l < month.rule
+      57
+$ cat month.rule
+$1
+$2
+$3
+...
+$0 $7
+$0 $8
+$0 $9
+$j $a $n
+$J $a $n
+$J $A $N
+...
+$d $e $c
+$D $e $c
+$D $E $C
+@@ ahct.2:1458 $ printf 'l\nc\n' > case.rule
+$ printf 'l\nc\n' > case.rule
+$ printf 'bulldog\nshipping\n' > words.txt
+$ procrule -q -r case.rule -R month.rule words.txt | wc -l
+     228
+$ procrule -q -r case.rule -R month.rule words.txt
+bulldog1
+shipping1
+bulldog2
+shipping2
+...
+bulldog09
+shipping09
+bulldogjan
+shippingjan
+bulldogJan
+shippingJan
+...
+BulldogDec
+ShippingDec
+BulldogDEC
+ShippingDEC
+@@ ahct.2:1488 $ while read c; do while read m; do echo "$c $m"; done < month.rule; done < case.rule > cmonth.rule
+$ while read c; do while read m; do echo "$c $m"; done < month.rule; done < case.rule > cmonth.rule
+$ wc -l < cmonth.rule
+     114
+$ head -2 cmonth.rule
+l $1
+l $2
+$ tail -1 cmonth.rule
+c $D $E $C
+@@ ahct.2:1517 $ hx -p Bulldog07 'md4(utf16le(pass))' > nt.txt
+$ hx -p Bulldog07 'md4(utf16le(pass))' > nt.txt
+$ hx -p shippingMar 'md4(utf16le(pass))' >> nt.txt
+$ openssl passwd -6 -salt Qx7tR2pL Bulldog11 > crypt.txt
+$ openssl passwd -6 -salt 9fKs2mWz shippingNOV >> crypt.txt
+$ mdxfind -m e369 -f nt.txt -r case.rule -R month.rule words.txt
+NTLMx01 14289ded19c6ccd629d50ed9c06357f2:Bulldog07
+NTLMx01 458c392232a71d935907689e01954378:shippingMar
+$ mdxfind -M e513 -F crypt.txt -r case.rule -R month.rule words.txt | sed 's/\$[^$:]*:/$...:/'
+SHA512CRYPT $6$Qx7tR2pL$...:Bulldog11
+SHA512CRYPT $6$9fKs2mWz$...:shippingNOV
+@@ ahct.2:1569 $ mdxfind -m e8 -f hashes.txt -r rules.rule -Z words.txt > found.txt
+$ mdxfind -m e8 -f hashes.txt -r rules.rule -Z words.txt > found.txt
+...
+9,835,377 total rule-generated passwords tested
+...
+19,277 SHA1x01 hashes found
+19,277 Total hashes found
+
+Rule Histogram
+  Count  Rule
+     86  $5$5s1s
+     81  $2 $1
+     80  $0 Y1
+     77  $ysy8$9
+     76  $9$3s12
+...
+     62  No rule
+...
+      2  skro66$9sau
+      1  sua$7$2$1o63
+@@ ahct.2:1610 $ for n in 10 100 250 500 1000; do
+$ for n in 10 100 250 500 1000; do
+    head -$n rules.rule > head.rule
+    echo $n $(mdxfind -m e8 -f hashes.txt -r head.rule words.txt 2>/dev/null | wc -l)
+  done
+10 818
+100 5879
+250 10287
+500 14325
+1000 19277
+@@ ahct.2:1676 $ hashcat -m 100 -a 0 --potfile-disable --quiet -o out.txt --debug-mode=1 --debug-file=dbg.txt \
+$ hashcat -m 100 -a 0 --potfile-disable --quiet -o out.txt --debug-mode=1 --debug-file=dbg.txt \
+      hashes.txt words.txt -r rules.rule
+$ wc -l < out.txt
+   19277
+$ sort dbg.txt | uniq -c | sort -rn | head -5
+     88 $5 $5 s1s
+     87 $2 $1
+     84 $0 Y1
+     82 $5 o81
+     81 $9 Z1
+$ sort -u dbg.txt | wc -l
+     999
+@@ ahct.2:1701 $ awk -F: 'NF == 3 && $1 == $3' dbg4.txt | wc -l       # the same run with --debug-mode=4
+$ awk -F: 'NF == 3 && $1 == $3' dbg4.txt | wc -l       # the same run with --debug-mode=4
+      74
+$ awk -F: 'NF == 3 && $1 == $3 {print $2}' dbg4.txt | sort | uniq -c | sort -rn | head -3
+     26 swp sa@
+     14 si1 se3
+     11 sa4 se3
+@@ ahct.2:1728 $ sed 's/^[^:]*://' found.txt > solved.txt
+$ sed 's/^[^:]*://' found.txt > solved.txt
+$ procrule -q -r rules.rule -m solved.txt -s stdout -l hits.txt words.txt | sort -rn | head -6
+88	$5$5s1s
+87	$2 $1
+84	$0 Y1
+83	sy8$9o68o51i51'6
+82	$5 o81
+81	sea$8o68o51i51'6
+$ wc -l < hits.txt
+   29051
+$ awk -F: '{print $NF}' hits.txt | sort -u | wc -l
+   19232
+@@ ahct.2:1810 $ procrule -q -G train.txt -D 2 -C no-shrink -H 5 -o g1.rule 10kpass.txt
+$ procrule -q -G train.txt -D 2 -C no-shrink -H 5 -o g1.rule 10kpass.txt
+$ wc -l < g1.rule
+   73466
+@@ ahct.2:1841 $ printf 'monkey\ndolphin\nsunshine\nfootball\nbaseball1\n' > demo.txt
+$ printf 'monkey\ndolphin\nsunshine\nfootball\nbaseball1\n' > demo.txt
+$ echo '$2 i81' > d.rule
+$ procrule -q -A -r d.rule demo.txt 2>/dev/null
+monkey2
+dolphin21
+sunshine12
+football12
+baseball112
+@@ ahct.2:1868 $ rulechef r1.rule -M 4 > c1.rule
+$ rulechef r1.rule -M 4 > c1.rule
+@@ ahct.2:1887 $ rulechef r3.rule -M 6 | procrule -q -r stdin -m train.txt -l m4.log 10kpass.txt
+$ rulechef r3.rule -M 6 | procrule -q -r stdin -m train.txt -l m4.log 10kpass.txt
+@@ ahct.2:1908 $ rulecat -t r4.rule -m r4.model
+$ rulecat -t r4.rule -m r4.model
+$ rulecat -g model -n 100000 -m r4.model > model.rule
+$ rulecat -g guided -n 100000 -m r4.model -i r4.rule -x 2 > guided.rule
+$ rulecat -g mutate -n 100000 -i r4.rule -x 2 > mutate.rule
+@@ ahct.2:2066 $ procrule -t 1 -A -r ranked.rule words.dic > ranked.A
+$ procrule -t 1 -A -r ranked.rule words.dic > ranked.A
+$ cost.py words.dic ranked.rule ranked.A site1.test
+5000	4364	365961

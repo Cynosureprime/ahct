@@ -1,0 +1,4 @@
+MD5x01 5f4dcc3b5aa765d61d8327deb882cf99:password
+MD5x03 d11133730574366d9baa6b1de2189891:monika
+SHA1x01 0471105eeb25920b56afe309f19ef54cbdbcd2ac:turtle1
+MD5x01 5f4dcc3b5aa765d61d8327deb882cf99:passwor

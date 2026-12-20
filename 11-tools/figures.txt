@@ -1,0 +1,7 @@
+# figures of chapter 11, written by mkfigs from the book; do not edit
+@@ ahct.7:372 $ cat recipe.txt
+$ cat recipe.txt
+b2deb17c6698fc100ab888c70a1cf723*K&t
+$ hashcat -m 4000 --hash-recipe 'md5(md5(pass) . salt)' recipe.txt words.txt
+...
+b2deb17c6698fc100ab888c70a1cf723*K&t:password01

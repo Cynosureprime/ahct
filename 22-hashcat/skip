@@ -1,0 +1,19 @@
+# figures not run by test.sh, with the reason
+$ hashcat -m 0 -a 0 --potfile-disable -o a0.out a0.hash words.txt -r case.rule | hashcat uses the GPU: run it on a GPU host
+$ hashcat --identify one.hash | hashcat uses the GPU: run it on a GPU host
+$ hashcat -m 10 -a 0 --potfile-disable -o salted.out salted.hash words.txt | hashcat uses the GPU: run it on a GPU host
+$ hashcat -m 0 -a 0 --username --potfile-disable -o user.out user.hash words.txt | hashcat uses the GPU: run it on a GPU host
+$ hashcat -m 0 -a 0 --username --potfile-path=user.pot user.hash words.txt | hashcat uses the GPU: run it on a GPU host
+$ hashcat -m 0 -a 0 --potfile-disable -o a0.out a0.hash words.txt -r case.rule | hashcat uses the GPU: run it on a GPU host
+$ hashcat -m 0 --potfile-disable --quiet ctl.hash ctl.txt | hashcat uses the GPU: run it on a GPU host
+$ hashcat -m 0 -a 1 --potfile-disable -o a1.out a1.hash words.txt words.txt -r case.rule | hashcat uses the GPU: run it on a GPU host
+$ hashcat -m 0 -a 3 --potfile-disable -o a3u.out a3.hash '?u?l?l?l?d?d' | hashcat uses the GPU: run it on a GPU host
+$ hashcat -m 0 -a 6 --potfile-disable -o a6.out a6.hash words.txt '?d?d?d' | hashcat uses the GPU: run it on a GPU host
+$ cat leet.table | hashcat uses the GPU: run it on a GPU host
+$ head -1 a9.hash | hashcat uses the GPU: run it on a GPU host
+$ hashcat -m 0 -a 10 --potfile-disable -o a10.out a10.hash words.txt pw-max=24 elem-cnt-max=3 | hashcat uses the GPU: run it on a GPU host
+$ cat tokens.txt | hashcat uses the GPU: run it on a GPU host
+$ hashcat -m 4000 --hash-recipe 'sha1(md5(pass) . "register")' cust.txt words.dic | hashcat uses the GPU: run it on a GPU host
+$ cat bw.txt | hashcat uses the GPU: run it on a GPU host
+$ hashcat -m 4000 --hash-recipe 'trunc(md5(pass), 8)' t8.txt words.dic | hashcat uses the GPU: run it on a GPU host
+$ hashcat -m 0 -a 3 --session ahct --runtime=5 s.hash '?a?a?a?a?a?a?a?a' | hashcat uses the GPU: run it on a GPU host

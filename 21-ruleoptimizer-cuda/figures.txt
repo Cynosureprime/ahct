@@ -1,0 +1,7 @@
+# figures of chapter 21, written by mkfigs from the book; do not edit
+@@ ahct.7:3381 The RuleOptimizer-CUDA pipeline, from its documentation
+$ ./ruleSetOptimizer score hashmob.medium.txt hashmob.huge.txt -r rules.txt -o output.score
+$ cat *.score | sort -u | sort -rn > all_scores.dat
+$ ./ruleSetOptimizer optimize hashmob.medium.txt hashmob.huge.txt -s all_scores.dat \
+    -o optimized.rule_sim
+$ ./ruleSetOptimizer format -s optimized.rule_sim -o optimized.rule

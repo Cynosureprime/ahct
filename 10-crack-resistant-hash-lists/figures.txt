@@ -1,0 +1,90 @@
+# figures of chapter 10, written by mkfigs from the book; do not edit
+@@ ahct.4:33 $ head -100 words.dic > top100.txt
+$ head -100 words.dic > top100.txt
+$ bertillon mystery.txt > easy.set
+bertillon: mystery.txt -- 340 lines, 340 sampled, 1 different form
+
+bertillon: 176 types to try (40-char hex, easy tier).
+           widen: --tier medium +33, --tier hard +4, --truncation +225.  893 not tried, -v for why.
+$ mdxfind -m "$(cat easy.set)" -f mystery.txt top100.txt > a1.res
+...
+0.30 seconds hashing, 274,524 total hash calculations
+None found, sorry!
+@@ ahct.4:53 $ bertillon -t m -o mystery.txt > med.set
+$ bertillon -t m -o mystery.txt > med.set
+bertillon: mystery.txt -- 340 lines, 340 sampled, 1 different form
+
+bertillon: 33 types to try (40-char hex, medium tier).
+           widen: --tier hard +4, --truncation +225.  1036 not tried, -v for why.
+$ mdxfind -m "$(cat med.set)" -f mystery.txt top100.txt > a2.res
+...
+22 SHA1SHA256SHA256x01 hashes found
+22 Total hashes found
+@@ ahct.4:74 $ printf ':\nc\n$1\n$1 $2 $3\n' > forms.rule
+$ printf ':\nc\n$1\n$1 $2 $3\n' > forms.rule
+$ mdxfind -m e613 -f mystery.txt -r forms.rule words.dic > a3.res
+...
+197 SHA1SHA256SHA256x01 hashes found
+197 Total hashes found
+$ sort -u mystery.txt | wc -l
+237
+@@ ahct.4:137 $ head -200 words.dic > top200.txt
+$ head -200 words.dic > top200.txt
+$ { seq 1990 2025; seq 1990 2025 | sed 's/$/!/'; } > years.txt
+$ printf ':\nc\nu\n' > case.rule
+$ { cat top200.txt; procrule -q -r case.rule top200.txt; } > cased.txt
+$ awk 'NR == FNR { y[++n] = $0; next } { for (i = 1; i <= n; i++) print $0 y[i] }' \
+    years.txt cased.txt > cand.txt
+$ awk 'length >= 10 && /[A-Z]/ && /[a-z]/ && /[0-9]/' cand.txt > cand.pol
+$ wc -l cand.txt cand.pol
+   42048 cand.txt
+   11232 cand.pol
+@@ ahct.4:155 $ cut -d: -f2 corp.txt > corp.hash
+$ cut -d: -f2 corp.txt > corp.hash
+$ mdxfind -m e450 -F corp.hash cand.txt > b1.res
+...
+70.70 seconds hashing, 1,282,109 total hash calculations
+40 BCRYPTx01 hashes found
+$ mdxfind -m e450 -F corp.hash cand.pol > b2.res
+...
+20.54 seconds hashing, 334,330 total hash calculations
+40 BCRYPTx01 hashes found
+@@ ahct.4:218 $ cut -d: -f2- one.txt > one.hash
+$ cut -d: -f2- one.txt > one.hash
+$ cat context.txt
+karen
+fairweather
+kfairweather
+harbourview
+harbour
+view
+$ { seq 1950 2025; seq 1950 2025 | sed 's/$/!/'; } > yrs.txt
+$ time mdxfind -m e513 -F one.hash -r case.rule -k yrs.txt context.txt > c1.res
+...
+3.81 seconds hashing, 10,600,000 total hash calculations
+1 SHA512CRYPTx01 hashes found
+
+real	0m3.944s
+user	0m3.886s
+sys	0m0.038s
+$ cut -d: -f2 c1.res
+Harbour2021!
+@@ ahct.4:252 $ time mdxfind -m e513 -F one.hash -r case.rule -k yrs.txt top100.txt > c2.res
+$ time mdxfind -m e513 -F one.hash -r case.rule -k yrs.txt top100.txt > c2.res
+...
+65.32 seconds hashing, 221,160,000 total hash calculations
+None found, sorry!
+
+real	1m5.458s
+user	1m4.888s
+sys	0m0.269s
+$ { cat top100.txt; procrule -q -r case.rule top100.txt; } |
+    awk 'NR == FNR { y[++n] = $0; next } { for (i = 1; i <= n; i++) print $0 y[i] }' yrs.txt - > g.cand
+$ wc -l < g.cand
+44232
+$ sed "s|^|$(cat one.hash):|" g.cand > g.pairs
+$ time hashpipe -m 1800 g.pairs > g.res 2> g.err
+
+real	0m6.858s
+user	1m40.475s
+sys	0m0.359s

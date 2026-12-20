@@ -1,0 +1,271 @@
+# figures of chapter 4, written by mkfigs from the book; do not edit
+@@ ahct.2:67 $ ./make-data.sh
+$ ./make-data.sh
+$ head -2 forum.txt | cut -c1-100
+10006:cmongoose:cmongoose@post.example:2011-04-28:569e523cf80503bb60f0f31aae90caa3:$2b$05$igobKW7YaL
+10011:eskyhawk:eskyhawk@mail.example:2014-05-02:8d2a900389f7718bf28e1c7418d860e8:$2b$05$0v5/F48BZJaB
+@@ ahct.2:83 $ cut -d: -f5 forum.txt > loginkey.txt
+$ cut -d: -f5 forum.txt > loginkey.txt
+$ cut -d: -f6 forum.txt > bcrypt.txt
+$ cut -d: -f2 forum.txt | tr A-Z a-z > users.txt
+$ cut -d: -f2,3 forum.txt | tr A-Z a-z > useremail.txt
+$ mdxfind -m e432 -u users.txt -f loginkey.txt -n '?d?d' words.dic > am.res
+$ mdxfind -m e433 -u useremail.txt -f loginkey.txt -n '?d?d' words.dic > am2.res
+$ mdxfind -m e432 -u users.txt -f loginkey.txt bcrypt.txt > secure.res
+$ wc -l < am.res; wc -l < am2.res; wc -l < secure.res
+300
+60
+240
+@@ ahct.2:112 $ cat am.res am2.res | cut -d' ' -f2- > key.found
+$ cat am.res am2.res | cut -d' ' -f2- > key.found
+$ awk -F: 'NR == FNR { pw[$1] = substr($0, length($1) + length($2) + 3); next }
+    ($5 in pw) { print $6 ":" pw[$5] }' key.found forum.txt > lower.pairs
+$ cut -d: -f1 lower.pairs > lower.hash
+$ cut -d: -f2- lower.pairs > lower.pass
+$ printf 'c\nu\nT1\nT2\nT3\nT4\nT5\nT6\nT7\nT8\nT9\nT10\n' > case.rule
+$ for i in 1 2 3 4 5 6 7 8 9 10 11 12; do cat lower.hash; done > hash.rep
+$ { cat lower.pairs; procrule -q -A -t 1 -r case.rule lower.pass |
+    paste -d: hash.rep - | grep -v '::'; } > case.pairs
+$ wc -l < case.pairs
+3356
+$ time hashpipe -m 3200 case.pairs > case.res 2> case.bad
+
+real	0m0.331s
+user	0m4.881s
+sys	0m0.031s
+$ wc -l < case.res
+360
+@@ ahct.2:155 $ bcval lower.pairs > bcval.res
+$ bcval lower.pairs > bcval.res
+...
+360 lines processed in 2 seconds
+180.00 lines per second
+2.07 seconds hashing, 909 total hash calculations
+438.89 hashes per second (approx)
+360 Total hashes found
+0 Total hashes not found
+@@ ahct.2:192 $ cut -d: -f2 shop.txt > sha1.txt
+$ cut -d: -f2 shop.txt > sha1.txt
+$ mdxfind -m e8 -f sha1.txt -n '?d?d' words.dic | cut -d' ' -f2- > sha1.found
+$ awk -F: 'NR == FNR { pw[$1] = substr($0, 42); next }
+    FILENAME == "shop.txt" { if ($2 in pw) shop[$1] = pw[$2]; next }
+    ($3 in shop) { print $6 ":" shop[$3] }' sha1.found shop.txt forum.txt > shop.pairs
+$ wc -l < shop.pairs
+120
+$ hashpipe -m 3200 shop.pairs > shop.res 2> shop.bad
+$ wc -l < shop.res
+60
+@@ ahct.2:214 $ grep '^\$2' shop.bad > left.pairs
+$ grep '^\$2' shop.bad > left.pairs
+$ cut -d: -f1 left.pairs > left.hash
+$ cut -d: -f2- left.pairs > left.old
+$ printf 'c\n$!\n$1\nc $!\n$2\n] $1\n' > change.rule
+$ for i in 1 2 3 4 5 6; do cat left.hash; done > hash6.rep
+$ procrule -q -A -t 1 -r change.rule left.old | paste -d: hash6.rep - | grep -v '::' > changed.pairs
+$ wc -l < changed.pairs
+358
+$ hashpipe -m 3200 changed.pairs 2>/dev/null > changed.res
+$ wc -l < changed.res
+60
+@@ ahct.2:240 $ awk -F: '{ y = substr($4, 1, 4); n = tolower($2); N = toupper(substr(n, 1, 1)) substr(n, 2)
+$ awk -F: '{ y = substr($4, 1, 4); n = tolower($2); N = toupper(substr(n, 1, 1)) substr(n, 2)
+    print $6 ":" n y; print $6 ":" N y; print $6 ":" n substr(y, 3); print $6 ":" N substr(y, 3) }' \
+    forum.txt > account.pairs
+$ hashpipe -m 3200 account.pairs 2>/dev/null > account.res
+$ wc -l < account.res
+30
+$ cat case.res shop.res changed.res account.res | sort -u | wc -l
+510
+@@ ahct.2:260 $ { cut -d: -f2- lower.pairs; cut -d: -f2- sha1.found; } | sort -u > known.txt
+$ { cut -d: -f2- lower.pairs; cut -d: -f2- sha1.found; } | sort -u > known.txt
+$ wc -l < known.txt
+658
+$ time mdxfind -M e450 -F bcrypt.txt known.txt | wc -l
+242
+
+real	5m21.020s
+user	7m7.187s
+sys	0m1.104s
+@@ ahct.2:315 $ awk -F: 'NR == FNR { md5[$1] = $2; next } ($1 in md5) { print $2 ":" md5[$1] }' \
+$ awk -F: 'NR == FNR { md5[$1] = $2; next } ($1 in md5) { print $2 ":" md5[$1] }' \
+    oldsite.txt newsite.txt > shuck.pairs
+$ wc -l < shuck.pairs
+150
+$ hashpipe -m 3200 shuck.pairs > shuck.res 2>/dev/null
+$ wc -l < shuck.res
+110
+@@ ahct.2:333 $ cut -d: -f2 oldsite.txt > old.md5
+$ cut -d: -f2 oldsite.txt > old.md5
+$ printf ':\nc\n' > case.rule
+$ mdxfind -m e1 -f old.md5 -r case.rule -n '?d?d?d?d' words.dic > old1.res
+$ mdxfind -m e1 -f old.md5 -r case.rule -n '?d?d?d?d!' words.dic > old2.res
+$ cat old1.res old2.res | wc -l
+356
+$ cat old1.res old2.res | cut -d' ' -f2- > old.found
+$ cut -d' ' -f2- shuck.res |
+    awk -F: 'NR == FNR { p[$1] = substr($0, 34); next } ($2 in p) { print $1 ":" p[$2] }' old.found - \
+    > shuck.plain
+$ hashpipe -m 25600 shuck.plain 2>/dev/null | wc -l
+110
+@@ ahct.2:364 $ cut -d: -f2- old.found > old.plain
+$ cut -d: -f2- old.found > old.plain
+$ sed -E 's/[0-9]{4}!?$//' old.plain | tr A-Z a-z | sort | uniq -c | sort -rn > base.count
+$ wc -l < base.count
+40
+$ sed -E 's/.*([0-9]{4})!?$/\1/' old.plain | sort -n | sed -n '1p;$p'
+1980
+2010
+@@ ahct.2:381 $ awk '{ print $2 }' base.count > base.txt
+$ awk '{ print $2 }' base.count > base.txt
+$ { seq 1980 2010; seq 1980 2010 | sed 's/$/!/'; } > years.txt
+$ cut -d: -f1 shuck.res | cut -d' ' -f2 > shucked.hash
+$ cut -d: -f2- newsite.txt | grep -v -x -F -f shucked.hash > left.bcrypt
+$ wc -l < left.bcrypt
+90
+$ time mdxfind -G none -M e451 -F left.bcrypt -r case.rule -k years.txt base.txt > narrow.res
+...
+11.48 seconds hashing, 217,210 total hash calculations
+18.93K hashes per second (approx)
+90 Total hashes found
+
+real	0m11.628s
+user	2m48.661s
+sys	0m0.784s
+@@ ahct.2:435 $ cut -d: -f2 oldunix.txt > des.hash
+$ cut -d: -f2 oldunix.txt > des.hash
+$ printf ':\nc\n' > case.rule
+$ { seq 1900 2029; seq 1900 2029 | sed 's/$/!/'; } > years.txt
+$ time mdxfind -G none -m e500 -F des.hash -r case.rule -k years.txt words.dic > des.res
+...
+141.20 seconds hashing, 77,280,033 total hash calculations
+547.31K hashes per second (approx)
+180 Total hashes found
+
+real	2m21.352s
+user	4m37.292s
+sys	0m1.560s
+$ head -3 des.res
+DESCRYPT 0StMsY6kxq64w:Pathetic
+DESCRYPT vK2WJ18UoN3hk:Adult199
+DESCRYPT 5hf4WlIT1w2sE:Bottle19
+@@ ahct.2:469 $ { cat words.dic; procrule -q -r case.rule words.dic 2>/dev/null; } > cased.txt
+$ { cat words.dic; procrule -q -r case.rule words.dic 2>/dev/null; } > cased.txt
+$ awk 'NR == FNR { y[++n] = $0; next } { for (i = 1; i <= n; i++) print $0 y[i] }' \
+    years.txt cased.txt > cand.txt
+$ wc -l < cand.txt
+507780
+$ cut -d' ' -f2- des.res > des.found
+$ awk -F: 'FILENAME == ARGV[1] { u[$2] = $1; next }
+    FILENAME == ARGV[2] { h[$1] = substr($0, length($1) + 2); next }
+    { print h[u[substr($0, 1, 13)]] ":" substr($0, 15) }' oldunix.txt newweb.txt des.found > prefix.txt
+$ awk -F: 'NR == FNR { p = $NF; want[p] = want[p] " " substr($0, 1, length($0) - length(p) - 1); next }
+    { k = substr($0, 1, 8); if (k in want) { m = split(want[k], hs, " ");
+      for (i = 1; i <= m; i++) print hs[i] ":" $0 } }' prefix.txt cand.txt > web.pairs
+$ wc -l < web.pairs
+29612
+$ time hashpipe -m 1800 web.pairs > web.res 2> web.bad
+real	0m5.072s
+user	1m6.363s
+sys	0m0.906s
+$ wc -l < web.res
+180
+@@ ahct.2:525 $ head -12 gen.txt > sample.txt
+$ head -12 gen.txt > sample.txt
+$ time mdxfind -m e511 -F sample.txt -n '?d?s' words.dic > sample.res
+...
+185.88 seconds hashing, 3,288,292,458 total hash calculations
+17.69M hashes per second (approx)
+10 Total hashes found
+
+real	3m6.026s
+user	5m13.180s
+sys	0m0.787s
+$ cut -d: -f2- sample.res | sort
+bananas0#
+fairlane0!
+fairlane0*
+fairlane2!
+fairlane9#
+hannibal0#
+hannibal7!
+hopeless2*
+hopeless8!
+moonbeam7!
+@@ ahct.2:558 $ cut -d: -f2- sample.res | sed 's/[0-9].$//' | sort -u > seen.txt
+$ cut -d: -f2- sample.res | sed 's/[0-9].$//' | sort -u > seen.txt
+$ time mdxfind -m e511 -F gen.txt -n '?d?[!#*]' seen.txt > n1.res
+...
+187 Total hashes found
+
+real	0m3.223s
+user	0m3.157s
+sys	0m0.051s
+@@ ahct.2:575 $ cut -d' ' -f2- n1.res | cut -d: -f1 > n1.hash
+$ cut -d' ' -f2- n1.res | cut -d: -f1 > n1.hash
+$ grep -v -x -F -f n1.hash gen.txt > left.txt
+$ wc -l < left.txt
+123
+$ time mdxfind -m e511 -F left.txt -n '?d?[!#*]' words.dic > n2.res
+...
+113 Total hashes found
+
+real	2m39.465s
+user	4m57.340s
+sys	0m0.739s
+$ cut -d: -f2- n2.res | sed 's/[0-9].$//' | sort | uniq -c
+  32 fowler
+  43 versace
+  38 zimmer
+@@ ahct.2:610 $ head -20 words.dic > top20.txt
+$ head -20 words.dic > top20.txt
+$ mdxfind -m e394 -f pepper.txt -s words.dic top20.txt > p1.res
+...
+0.01 seconds hashing, 20,000 total hash calculations
+14 Total hashes found
+$ cut -d: -f2 p1.res | sort | uniq -c
+  14 groovy
+$ cut -d: -f2 p1.res | sort -u > salt.txt
+$ mdxfind -m e394 -f pepper.txt -s salt.txt -n '?d?{0,2}' words.dic > p2.res
+...
+194 Total hashes found
+$ sort -u pepper.txt | wc -l
+194
+@@ ahct.2:649 $ cat a.rule b.rule > both.rule
+$ cat a.rule b.rule > both.rule
+$ { cat words.dic; procrule -q -r both.rule words.dic; } > cand.txt
+$ rling cand.txt cand.u 2>/dev/null
+$ wc -l cand.txt cand.u
+    7828 cand.txt
+    4853 cand.u
+$ mdxfind -m e450 -F slow.txt cand.txt > f.res
+...
+26.66 seconds hashing, 175,917 total hash calculations
+30 Total hashes found
+$ mdxfind -m e450 -F slow.txt cand.u > u.res
+...
+12.50 seconds hashing, 119,518 total hash calculations
+30 Total hashes found
+@@ ahct.2:679 $ mdxfind -C -m e450 -F slow.txt cand.u > c.res
+$ mdxfind -C -m e450 -F slow.txt cand.u > c.res
+...
+20.24 seconds hashing, 194,120 total hash calculations
+30 Total hashes found
+@@ ahct.2:701 $ sort -u cand.txt > cand.s
+$ sort -u cand.txt > cand.s
+$ mdxfind -m e450 -F slow.txt cand.s > s.res
+...
+12.20 seconds hashing, 113,525 total hash calculations
+30 Total hashes found
+$ mdxfind -m e450 -F slow.txt -r both.rule words.dic > r.res
+...
+10.00 seconds hashing, 91,983 total hash calculations
+30 Total hashes found
+$ cat short.rule
+c
+u
+$1
+c $1
+$ mdxfind -m e450 -F slow.txt -r short.rule words.dic > sh.res
+...
+6.68 seconds hashing, 66,398 total hash calculations
+30 Total hashes found

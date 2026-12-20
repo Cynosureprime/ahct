@@ -1,0 +1,4 @@
+# figures whose output lines come in any order (threads); compared as sets
+Using mdxfind with many hash types | mdxfind threads report hits in any order
+Loading and solving structured hashes | mdxfind threads report hits in any order
+Using native mdxfind selection methods | mdxfind threads report hits in any order

@@ -1,0 +1,19 @@
+#!/bin/sh
+# chaptertest -- the test.sh of every chapter: rebuild the chapter's data in work/, rerun the
+# figures of figures.txt there, and compare their output with the book (bin/checkfigs).
+# Run from a chapter directory, or through its test.sh.  Arguments go to checkfigs (-v).
+# files/ holds the files the book itself uses, such as the scripts its figures run; they are
+# copied into work/ as they are.  make-data.sh, if there is one, then writes the rest.
+d=$(pwd)
+top=$(cd "$d/.." && pwd)
+# mdxfind and hashpipe read userdef.txt and their cache from the directory of MDXFIND_CACHE:
+# the chapter's own, never the reader's.
+MDXFIND_CACHE=$d/work/mdxfind.db; export MDXFIND_CACHE
+# the scripts the book runs by name, such as cost.py, are in files/bin
+PATH=$d/work/bin:$PATH; export PATH
+rm -rf "$d/work" && mkdir "$d/work" && cp "$top/words.dic" "$d/work/" || exit 1
+if [ -d "$d/files" ]; then cp -pR "$d/files/." "$d/work/" || exit 1; fi
+if [ -x "$d/make-data.sh" ]; then
+    (cd "$d/work" && "$d/make-data.sh") || { echo "make-data.sh failed" >&2; exit 1; }
+fi
+exec "$top/bin/checkfigs" -w "$d/work" "$@" "$d/figures.txt"

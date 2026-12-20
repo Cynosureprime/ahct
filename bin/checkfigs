@@ -1,0 +1,298 @@
+#!/usr/bin/env python3
+"""checkfigs -- rerun the commands of a chapter's figures and compare their output with the book.
+
+usage: checkfigs [-w workdir] [-s skipfile] [-t seconds] [-v] figures.txt
+
+figures.txt is written by mkfigs: each figure starts with "@@ file:line", and holds command
+lines beginning "$ " (continued while bash finds the command unfinished), each
+followed by the output the book shows.  The commands run in order, in workdir (default
+work), with bash, on a pseudo-terminal; standard output and standard error are taken together,
+as a terminal shows them; an output also matches when standard output alone matches it, because the book often
+leaves out the notices a tool writes on standard error.  Spaces are compared loosely; times, rates and hash-calculation counts, which differ from
+run to run, match any value.  A line of "..." in the book stands for any number of lines, and
+"..." within a line for any text.  An output that begins with "..." is an excerpt: its lines
+must appear in the output in that order, with any others between them.  wc's total, and the
+run time, line count and rate a tool writes last, may be left out.  A line the book folds is joined again.
+
+skipfile (default: skip, beside figures.txt) names figures not to run, one per line:
+"name | reason", where name is the figure's name from figures.txt (its caption, or else its
+first command).  A file "unordered" beside figures.txt names, in the same form, figures
+whose output lines may come in any order (threads); their lines are compared as sets.  A file
+"dirs" names figures that run in a subdirectory of workdir, as "name | subdirectory": an
+example that starts from a state the text describes, which make-data.sh prepares there.  Lines
+starting with # are comments.
+
+Each figure is reported OK, DIFF or SKIP; -v prints the expected and actual output of a DIFF.
+The exit status is 1 if any figure differs.
+"""
+import getopt, os, re, subprocess, sys, threading
+
+
+def complete(cmd):
+    """Whether bash would run cmd as it stands, or wants more lines: an open quote, a trailing
+    |, an unfinished for, if or { ... }."""
+    if cmd.rstrip().endswith('\\'):
+        return False
+    r = subprocess.run(['bash', '-n', '-c', cmd], capture_output=True, text=True)
+    return not re.search(r'unexpected (end of file|EOF)', r.stderr)
+
+
+def parse(path):
+    figs, cur = [], None
+    for line in open(path, encoding='utf-8').read().split('\n'):
+        if line.startswith('#') and cur is None:
+            continue
+        if line.startswith('@@ '):
+            where, _, name = line[3:].strip().partition(' ')
+            cur = [(where, name), []]
+            figs.append(cur)
+        elif cur is not None:
+            cur[1].append(line)
+    out = []
+    for where, body in figs:
+        while body and body[-1] == '':
+            body.pop()
+        steps, k = [], 0
+        while k < len(body) and not body[k].startswith('$ '):
+            k += 1
+        while k < len(body):
+            cmd = body[k][2:]
+            k += 1
+            while k < len(body) and not body[k].startswith('$ ') and \
+                    (not complete(cmd) or body[k].startswith('> ')):
+                nxt = body[k][2:] if body[k].startswith('> ') else body[k]
+                cmd += '\n' + nxt
+                k += 1
+            exp = []
+            while k < len(body) and not body[k].startswith('$ '):
+                exp.append(body[k])
+                k += 1
+            steps.append((cmd, exp))
+        out.append((where, steps))
+    return out
+
+
+def terminal(l):
+    """The line as a terminal leaves it: colour and other escape sequences take no room, a
+    carriage return starts the line again, and a backspace takes back the character before it."""
+    l = re.sub(r'\x1b\[[0-9;?]*[A-Za-z]', '', l)
+    l = l.rstrip('\r').split('\r')[-1]
+    out = []
+    for c in l:
+        if c == '\b':
+            if out:
+                out.pop()
+        else:
+            out.append(c)
+    return ''.join(out)
+
+
+def norm(lines):
+    """Spaces compared loosely; a time in seconds, which no two runs repeat, matches any time."""
+    out = []
+    for l in map(terminal, lines):
+        if l.strip():
+            l = re.sub(r'\d[\d,]*(\.\d+)?[KMG]? (seconds|s\b|lines per second|hashes per second)', r'<time> \2', l)
+            l = re.sub(r'\[T\+\s*[\d.]+s\]', '[T+]', l)
+            l = re.sub(r'\b\d[\d,]*\.\d+s\b', '<time>s', l)
+            l = re.sub(r'(\w\.c):\d+:', r'\1:<line>:', l)       # a source line, which moves between releases
+            l = re.sub(r'[\d.,]+[KMGT]?(B/sec| lines/sec| lookups/sec)', r'<rate>\1', l)
+            l = re.sub(r'[\d.]+ [KMGTP]B free', '<space> free', l)
+            l = re.sub(r'[\d,]+ total hash calculations', '<n> total hash calculations', l)
+            l = re.sub(r'^(real|user|sys)\s+\d+m[\d.]+s$', r'\1 <time>', l)
+            out.append(re.sub(r'\s+', ' ', l).strip())
+    return out
+
+
+def same(e, g):
+    """A "..." inside a line of the book stands for any text there."""
+    if '...' not in e:
+        return e == g
+    # the book sets the elision off with spaces, where it cuts into a word
+    parts = e.split('...')
+    parts = [p.rstrip() if i == 0 else p.lstrip() if i == len(parts) - 1 else p.strip()
+             for i, p in enumerate(parts)]
+    return re.fullmatch('.*'.join(re.escape(p) for p in parts), g) is not None
+
+
+ELIDED = [re.compile(r'\d+ total'), re.compile(r'Total runtime <time> seconds'),
+          re.compile(r'[\d,]+ lines processed in <time> seconds'), re.compile(r'<time> lines per second')]
+
+
+def match(exp, got, unordered=False):
+    """exp may hold "..." lines, each matching any run of lines of got.  An empty exp checks
+    nothing: the book shows a command alone when only its effect matters.  The last line of
+    got may be left out when the book drops it as a matter of style: wc's total, and the
+    run time the Cynosure Prime tools write last."""
+    exp, got = norm(exp), norm(got)
+    if not exp:
+        return True
+    while got and any(e.fullmatch(got[-1]) for e in ELIDED) and not any(e.fullmatch(exp[-1]) for e in ELIDED):
+        got = got[:-1]
+    if unordered and not lines_match(exp, got):
+        if '...' not in exp:
+            return sorted(exp) == sorted(got)
+        # an unordered excerpt: each of the book's lines is somewhere in the output
+        left = list(got)
+        for e in exp:
+            if e == '...':
+                continue
+            k = next((i for i, g in enumerate(left) if same(e, g)), None)
+            if k is None:
+                return False
+            del left[k]
+        return True
+    if lines_match(exp, got):
+        return True
+    if exp[0] == '...':
+        # an excerpt: the book's lines appear in the output, in order, with others between
+        it = iter(got)
+        if all(any(same(e, g) for g in it) for e in exp if e != '...'):
+            return True
+    # the book folds a line too long for the page: compare the text with the breaks taken out
+    return '...' not in exp and same(' '.join(exp), ' '.join(got))
+
+
+def interleaved(exp, out, err):
+    """Whether exp is standard output and standard error taken together in some order that
+    keeps each stream's own order.  Read from two terminals, lines written a moment apart
+    can arrive in either order, so the order between the streams cannot be told."""
+    exp, out, err = norm(exp), norm(out), norm(err)
+    while out and any(e.fullmatch(out[-1]) for e in ELIDED):
+        out = out[:-1]
+    while err and any(e.fullmatch(err[-1]) for e in ELIDED):
+        err = err[:-1]
+    if '...' in exp or len(exp) != len(out) + len(err):
+        return False
+    ok = {(0, 0)}
+    for e in exp:
+        ok = {(i + 1, j) for i, j in ok if i < len(out) and same(e, out[i])} | \
+             {(i, j + 1) for i, j in ok if j < len(err) and same(e, err[j])}
+        if not ok:
+            return False
+    return True
+
+
+def lines_match(exp, got):
+    memo = {}
+
+    def m(i, j):
+        if (i, j) in memo:
+            return memo[i, j]
+        if i == len(exp):
+            r = j == len(got)
+        elif exp[i] == '...':
+            r = any(m(i + 1, jj) for jj in range(j, len(got) + 1))
+        else:
+            r = j < len(got) and same(exp[i], got[j]) and m(i + 1, j + 1)
+            # a line the book folds: two or more of its lines, with the spaces at the folds
+            # taken out, are one line of the output
+            k = i + 1
+            while not r and j < len(got) and k < len(exp) and k - i < 8 and exp[k] != '...':
+                k += 1
+                if same(re.sub(r' ', '', ''.join(exp[i:k])), re.sub(r' ', '', got[j])):
+                    r = m(k, j + 1)
+        memo[i, j] = r
+        return r
+    return m(0, 0)
+
+
+def run(cmd, work, timeout):
+    """Run cmd as a terminal would: standard output and standard error are each a
+    pseudo-terminal 80 columns wide, so tools buffer by line and lay out for a screen, and
+    standard input is empty.  Return (both streams in the order they arrived, standard output
+    alone).  The book often shows standard output alone."""
+    import pty, select, termios, struct, fcntl, time
+    fds = []
+    for _ in range(2):
+        m, sl = pty.openpty()
+        fcntl.ioctl(sl, termios.TIOCSWINSZ, struct.pack('HHHH', 24, 80, 0, 0))
+        fds.append((m, sl))
+    p = subprocess.Popen(['bash', '-c', cmd], cwd=work, stdin=subprocess.DEVNULL,
+                         stdout=fds[0][1], stderr=fds[1][1], start_new_session=True)
+    for _, sl in fds:
+        os.close(sl)
+    chunks, live, end = [], {fds[0][0]: 1, fds[1][0]: 2}, time.time() + timeout
+    while live:
+        r, _, _ = select.select(list(live), [], [], max(0, end - time.time()))
+        if not r:
+            os.killpg(p.pid, 9)
+            chunks.append((1, f'(timed out after {timeout} s)'.encode()))
+            break
+        for f in r:
+            try:
+                b = os.read(f, 65536)
+            except OSError:
+                b = b''
+            if b:
+                chunks.append((live[f], b))
+            else:
+                del live[f]
+                os.close(f)
+    for f in live:
+        os.close(f)
+    p.wait()
+    text = lambda tags: b''.join(b for g, b in chunks if g in tags).decode('utf-8', 'replace').split('\n')
+    return text((1, 2)), text((1,)), text((2,))
+
+
+def main():
+    opts, args = getopt.getopt(sys.argv[1:], 'w:s:t:v')
+    o = dict(opts)
+    if len(args) != 1:
+        sys.exit(__doc__)
+    figfile = args[0]
+    work = o.get('-w', 'work')
+    skipfile = o.get('-s', os.path.join(os.path.dirname(figfile) or '.', 'skip'))
+    timeout = int(o.get('-t', '300'))
+    def listfile(path):
+        d = {}
+        if os.path.exists(path):
+            for l in open(path, encoding='utf-8'):
+                l = l.strip()
+                if l and not l.startswith('#'):
+                    w, _, why = l.rpartition(' | ')
+                    d[w.strip()] = why.strip()
+        return d
+    stale = False
+    skip = listfile(skipfile)
+    unordered = listfile(os.path.join(os.path.dirname(figfile) or '.', 'unordered'))
+    dirs = listfile(os.path.join(os.path.dirname(figfile) or '.', 'dirs'))
+    names = {name for (_, name), _ in parse(figfile)}
+    for lst, d in (('skip', skip), ('unordered', unordered), ('dirs', dirs)):
+        for n in d:
+            if n not in names:
+                print(f'STALE {lst}: no figure named {n!r}')
+                stale = True
+    n = {'OK': 0, 'DIFF': 0, 'SKIP': 0}
+    for (where, name), steps in parse(figfile):
+        if name in skip:
+            print(f'SKIP {where}  {name}: {skip[name]}')
+            n['SKIP'] += 1
+            continue
+        bad = None
+        sets = ''        # a step that only sets shell variables, as E=..., holds for the rest of the figure
+        for cmd, exp in steps:
+            both, out, err = run(sets + cmd, os.path.join(work, dirs[name]) if name in dirs else work, timeout)
+            if re.fullmatch(r'[A-Za-z_]\w*=\S+', cmd.strip()):
+                sets += cmd.strip() + '\n'
+            # the times of bash's time go to standard error: keep them after standard output
+            timed = out + [l for l in both if re.match(r'(real|user|sys)\s', l)]
+            if not (any(match(exp, g, name in unordered) for g in (both, out, timed))
+                    or interleaved(exp, out, err)) \
+                    and bad is None:
+                bad = (cmd, exp, both)
+        st = 'OK' if bad is None else 'DIFF'
+        n[st] += 1
+        print(f'{st:4} {where}  {name[:60]}' + ('' if bad is None else f'  ($ {bad[0].splitlines()[0][:50]})'))
+        if bad and '-v' in o:
+            for l in bad[1]:
+                print('   - ' + l)
+            for l in bad[2]:
+                if l.strip():
+                    print('   + ' + l[:200])
+    print(f"{figfile}: {n['OK']} OK, {n['DIFF']} differ, {n['SKIP']} skipped")
+    sys.exit(1 if n["DIFF"] or stale else 0)
+
+
+main()

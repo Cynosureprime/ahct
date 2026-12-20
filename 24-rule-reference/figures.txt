@@ -1,0 +1,16 @@
+# figures of chapter 24, written by mkfigs from the book; do not edit
+@@ ahct.8:94 $ printf ':\n$1\n' > colon.rule
+$ printf ':\n$1\n' > colon.rule
+$ echo password > w.txt
+$ hashcat --stdout -r colon.rule w.txt
+password
+password1
+$ procrule -q -r colon.rule w.txt
+password1
+@@ ahct.8:761 $ printf '\340\244\250\340\244\270\340\245\215\340\244\244\340\245\207\n' > hi.txt
+$ printf '\340\244\250\340\244\270\340\245\215\340\244\244\340\245\207\n' > hi.txt
+$ echo D1 > d1.rule
+$ procrule -q -8 -r d1.rule hi.txt 2>/dev/null
+$HEX[e0a4a8]
+$ procrule -q -r d1.rule hi.txt 2>/dev/null
+$HEX[e0a8e0a4b8e0a58de0a4a4e0a587]

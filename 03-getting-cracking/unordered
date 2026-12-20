@@ -1,0 +1,2 @@
+# figures compared as sets: their streams interleave differently from run to run
+Using mdxfind with mdsplit to remove solved hashes | mdsplit's summary lines on stdout and stderr arrive in either order

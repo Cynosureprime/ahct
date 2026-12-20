@@ -1,0 +1,2 @@
+# figures whose output lines come in any order (threads); compared as sets
+$ hx -p pé 'hex(convert(pass, "utf8", "cp850", "upper_oem", "bestfit"))' | mdxfind threads report hits in any order

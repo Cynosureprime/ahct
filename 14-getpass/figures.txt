@@ -1,0 +1,41 @@
+# figures of chapter 14, written by mkfigs from the book; do not edit
+@@ ahct.7:1547 Reading the solutions of one list
+$ ls bb3
+site.MD5x01  site.SHA1x01  site.orig  site.txt
+$ getpass bb3/site.txt
+Skipping "bb3/site.orig" because of exclude .orig
+Skipping "bb3/site.txt" because of exclude .txt
+password
+$HEX[73756761723a3432]
+turtle1
+@@ ahct.7:1575 Collecting passwords from many lists
+$ find bb3 legacy -name "*.txt" -print | xargs getpass >full.pass
+Skipping "bb3/site.orig" because of exclude .orig
+Skipping "bb3/site.txt" because of exclude .txt
+Skipping "legacy/old.orig" because of exclude .orig
+Skipping "legacy/old.txt" because of exclude .txt
+$ cat full.pass
+password
+$HEX[73756761723a3432]
+turtle1
+lasvegas
+monika
+@@ ahct.7:1595 Removing duplicate passwords with rling
+$ find bb3 legacy -name "*.txt" -print | xargs getpass | rling stdin found.dic
+@@ ahct.7:1608 Using the collected passwords as a wordlist
+$ cat bb3/site.orig | mdxfind -m e1,e8 full.pass 2>/dev/null
+MD5x01 5f4dcc3b5aa765d61d8327deb882cf99:password
+MD5x01 70816174d03b0e977160d10f6f4f39a5:$HEX[73756761723a3432]
+SHA1x01 0471105eeb25920b56afe309f19ef54cbdbcd2ac:turtle1
+@@ ahct.7:1621 Decoding $HEX[] with -u
+$ getpass -u bb3/site.txt 2>/dev/null
+password
+sugar:42
+turtle1
+@@ ahct.7:1638 Selecting a field with -f
+$ cat s.MD5SALTx01
+b2deb17c6698fc100ab888c70a1cf723:K&t:password01
+$ getpass -t s.MD5SALTx01
+password01
+$ getpass -t -f 2 s.MD5SALTx01
+K&t

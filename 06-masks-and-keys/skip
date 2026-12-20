@@ -1,0 +1,9 @@
+# figures not run by test.sh, with the reason
+$ cat incr.hcmask | hashcat uses the GPU: run it on a GPU host
+$ hashcat -m 0 -a 6 hashes.txt words.dic '?d?d' | hashcat uses the GPU: run it on a GPU host
+$ echo pass > one.txt; echo r > rev.rule | hashcat uses the GPU: run it on a GPU host
+$ hashcat --stdout -a 3 '?d?d' | sed 's/\(.\)\(.\)/$\1 $\2/' > d2.rule | hashcat uses the GPU: run it on a GPU host
+$ john --format=raw-md5 --wordlist=words.dic --mask='?w?d?d' hashes.txt | needs John the Ripper (see the John chapter test)
+$ john --format=raw-md5 --wordlist=words.dic --rules=Ends hashes.txt | needs John the Ripper (see the John chapter test)
+$ mdxfind -m e1 -f hashes.txt '?[a-zA-Z0-9]?[a-z0-9]?{0,6}' | a brute-force keyspace sweep: run it on a GPU host, never on this machine's CPU
+$ mdxfind -m e1 -f hashes.txt '?[a-zA-Z0-9]?[a-z0-9]?{0,6}?[a-z0-9*!$@_]?{0,4}?d?{0,4}' | a brute-force keyspace sweep: run it on a GPU host, never on this machine's CPU

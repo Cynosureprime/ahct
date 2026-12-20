@@ -15,7 +15,9 @@ compares the output with the page, so the output you see in the book is the outp
 
 A sample of the book is here too: [Advanced-Hash-Cracking-Techniques-excerpt.pdf](Advanced-Hash-Cracking-Techniques-excerpt.pdf),
 with chapters 1, 11 to 23 and 25 to 26 in full, and the first two pages of chapters 2 to 10 and 24.  Its pages
-keep their numbers in the full book.
+keep their numbers in the full book.  Each version is also kept as a
+[release](https://github.com/Cynosureprime/ahct/releases), the current one being
+[Excerpt, 2026-12-20](https://github.com/Cynosureprime/ahct/releases/tag/excerpt-2026-12-20).
 
 ## Layout
 
